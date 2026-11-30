@@ -1,7 +1,7 @@
 <!--
 	ABAC PROTOTYPE, TO BE  —  /abac-to-be
 	The "Users" part of the ABAC service, as we want it to become.
-	It started as a copy of /abac-as-is. What is different here:
+	It started as a copy of the service as designed today. What is different here:
 		- the user page has a "JSON" switch next to its search: the page shows its
 		  content as code instead of cards
 		- the "JSON" button is now "Compare": it opens only the comparison

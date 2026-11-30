@@ -23,16 +23,6 @@
 	</a>
 
 	<!-- Prototypes: one card per folder in src/routes. -->
-	<a class="home__card" href={resolve('/abac-as-is')}>
-		<Icon name="group" />
-		<span>
-			<strong class="hb-text-body-b-bold">ABAC · Users, as is</strong>
-			<span class="hb-text-body-c"
-				>The users of a domain as designed today: list, user page, history, JSON and comparisons.</span
-			>
-		</span>
-		<Icon name="arrow-right" />
-	</a>
 	<a class="home__card" href={resolve('/abac-to-be')}>
 		<Icon name="group" />
 		<span>
@@ -59,17 +49,6 @@
 			<strong class="hb-text-body-b-bold">ABAC · Edit attributes</strong>
 			<span class="hb-text-body-c"
 				>Change a user's attributes in place: an edit card for every datatype, then Save or Discard.</span
-			>
-		</span>
-		<Icon name="arrow-right" />
-	</a>
-	<a class="home__card" href={resolve('/schedule')}>
-		<Icon name="calendar" />
-		<span>
-			<strong class="hb-text-body-b-bold">Madirect · Schedule</strong>
-			<span class="hb-text-body-c"
-				>Work shifts of a project by day: the places on the left, the slots of every store, scheme
-				filters.</span
 			>
 		</span>
 		<Icon name="arrow-right" />
