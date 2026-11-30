@@ -63,6 +63,17 @@
 		</span>
 		<Icon name="arrow-right" />
 	</a>
+	<a class="home__card" href={resolve('/schedule')}>
+		<Icon name="calendar" />
+		<span>
+			<strong class="hb-text-body-b-bold">Madirect · Schedule</strong>
+			<span class="hb-text-body-c"
+				>Work shifts of a project by day: the places on the left, the slots of every store, scheme
+				filters.</span
+			>
+		</span>
+		<Icon name="arrow-right" />
+	</a>
 </main>
 
 <style>
