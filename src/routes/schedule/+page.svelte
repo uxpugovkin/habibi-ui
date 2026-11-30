@@ -1,18 +1,29 @@
 <!--
 	SCHEDULE PROTOTYPE  —  /schedule
 	The work-shift schedule of a project ("7-Eleven"): the hierarchy of places on the left,
-	one column per day, and the slots of every store. Schedule mode ("Work shifts") only.
+	two weeks of days, and the slots of every store. Schedule mode ("Work shifts") only,
+	with its flows: create, update and delete slots and events (one by one or in bulk),
+	search and filter the hierarchy.
 
-	Figma:  madirect-habibi → section "Schedule" → frame "default"
+	Figma:  madirect-habibi → page "calendar" → section "Schedule" (frame "default") and the flow
+	        sections: Entry Points, Create — Bulk / Slot / Event, Update — Slot / Event,
+	        Delete — Bulk / Slot / Event, Read — Search / Filter, Tooltips
 	        https://www.figma.com/design/sTtXfzbEfmxFxgA8c8f6Lg/madirect-habibi?node-id=1341-51483
 
 	The pieces (all in this folder):
 		Rail.svelte            the narrow navigation strip (Figma "rail")
 		ScheduleHeader.svelte  mode switch, scheme filters, view actions ("schedule-header")
 		ScheduleGrid.svelte    the hierarchy and the days, with the slots ("Data")
-		LevelRow.svelte        one row of the hierarchy, with its nesting guides ("level")
-		Timeslot.svelte        one slot of a store ("timeslot")
+		SearchBox.svelte       search with its list of results ("Read — Search")
+		LevelRow.svelte        one row of the hierarchy, its guides and ⋮ menu ("level")
+		Timeslot.svelte        one slot (or one day of an event) of a store ("timeslot")
 		OverrideTag.svelte     the icon tag of an overridden setting ("override-tag")
+		TaskDrawer.svelte      create a slot or an event; edit one ("Create/Update — Slot/Event")
+		BulkAddDrawer.svelte   add slots in bulk to a level ("Create — Bulk")
+		FilterDrawer.svelte    hide levels and geo points ("Read — Filter")
+		DeleteDialog.svelte    confirm a delete ("Delete — Bulk / Slot / Event")
+		Drawer.svelte, Dialog.svelte, DateField.svelte   the panel, the confirm card and the
+		                       date picker those use (the library has none of them yet)
 		StatePanel.svelte      the tiny panel that switches theme and direction, and resets
 		prototype.svelte.js    what the screen remembers (`proto`, `schedule`) and its actions
 		data.js                the made-up days, schemes, places and slots
@@ -23,7 +34,11 @@
 -->
 <script>
 	import { Notification } from '#lib';
-	import { proto, notBuilt } from './prototype.svelte.js';
+	import { proto, schedule, notBuilt } from './prototype.svelte.js';
+	import BulkAddDrawer from './BulkAddDrawer.svelte';
+	import DeleteDialog from './DeleteDialog.svelte';
+	import FilterDrawer from './FilterDrawer.svelte';
+	import TaskDrawer from './TaskDrawer.svelte';
 	import Rail from './Rail.svelte';
 	import ScheduleHeader from './ScheduleHeader.svelte';
 	import ScheduleGrid from './ScheduleGrid.svelte';
@@ -66,8 +81,32 @@
 	</main>
 </div>
 
+<!-- The drawer or dialog of the flow that is going on (one at a time). -->
+{#if schedule.panel}
+	{@const panel = schedule.panel}
+	{#key panel}
+		{#if ['task', 'edit-slot', 'edit-event'].includes(panel.kind)}
+			<TaskDrawer {panel} />
+		{:else if panel.kind === 'bulk-add'}
+			<BulkAddDrawer {panel} />
+		{:else if panel.kind === 'filter'}
+			<FilterDrawer />
+		{:else}
+			<DeleteDialog {panel} />
+		{/if}
+	{/key}
+{/if}
+
 {#if proto.toast}
-	<div class="toast"><Notification type={proto.toast.type}>{proto.toast.text}</Notification></div>
+	<div class="toast">
+		<Notification
+			type={proto.toast.type}
+			icon={proto.toast.type === 'neutral' ? 'check-all' : ''}
+			onclose={() => (proto.toast = null)}
+		>
+			{proto.toast.text}
+		</Notification>
+	</div>
 {/if}
 
 <StatePanel />
@@ -117,12 +156,14 @@
 		color: var(--uncolorful-grey-disabled);
 	}
 
-	/* Short messages: bottom centre, above everything. */
+	/* Short messages: top centre, above everything (Figma "Result" frames). */
 	.toast {
 		position: fixed;
-		bottom: 16px;
+		top: 32px;
 		left: 50%;
 		z-index: 90;
+		width: 640px;
+		max-width: calc(100vw - 32px);
 		transform: translateX(-50%);
 	}
 </style>

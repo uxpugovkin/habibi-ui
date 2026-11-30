@@ -8,17 +8,21 @@
 		<ScheduleHeader />
 
 	Only the schedule mode is built: "Assignment" shows a message and the switch stays
-	on "Work shifts". The scheme chips filter the slots (none chosen = "All schemes").
+	on "Work shifts". The scheme chips work as radio buttons: "All schemes" or one scheme,
+	whose slots are the only ones shown. The filters button opens "Filter levels and geo
+	points" ("Read — Filter") and is highlighted while a filter is on.
 -->
 <script>
 	import { Button, Chip, Marker, Segmented } from '#lib';
 	import { schemes } from './data.js';
-	import { schedule, notBuilt } from './prototype.svelte.js';
+	import { schedule, open, notBuilt } from './prototype.svelte.js';
 
 	const modes = [
 		{ value: 'schedule', label: 'Work shifts' },
 		{ value: 'assign', label: 'Assignment' }
 	];
+
+	let filtered = $derived(schedule.hidden.length > 0 || schedule.archived);
 
 	// The switch never leaves "Work shifts": picking "Assignment" only says so.
 	function getMode() {
@@ -27,28 +31,27 @@
 	function setMode(value) {
 		if (value === 'assign') notBuilt('Assignment');
 	}
-
-	function toggleScheme(id) {
-		const i = schedule.schemes.indexOf(id);
-		if (i === -1) schedule.schemes.push(id);
-		else schedule.schemes.splice(i, 1);
-		// All four chosen is the same as none: go back to "All schemes".
-		if (schedule.schemes.length === schemes.length) schedule.schemes = [];
-	}
 </script>
 
 <div class="toolbar">
 	<Segmented options={modes} bind:value={getMode, setMode} />
 
-	<div class="toolbar__schemes">
-		<Chip active={schedule.schemes.length === 0} onclick={() => (schedule.schemes = [])}>
+	<div class="toolbar__schemes" role="radiogroup" aria-label="Schemes">
+		<Chip
+			active={!schedule.scheme}
+			role="radio"
+			aria-checked={!schedule.scheme}
+			onclick={() => (schedule.scheme = '')}
+		>
 			All schemes
 		</Chip>
 		{#each schemes as scheme (scheme.id)}
 			<Chip
 				class="toolbar__scheme"
-				active={schedule.schemes.includes(scheme.id)}
-				onclick={() => toggleScheme(scheme.id)}
+				active={schedule.scheme === scheme.id}
+				role="radio"
+				aria-checked={schedule.scheme === scheme.id}
+				onclick={() => (schedule.scheme = scheme.id)}
 			>
 				<Marker colour={scheme.colour} />
 				{scheme.label}
@@ -58,7 +61,12 @@
 
 	<div class="toolbar__actions">
 		<Button icon="calendar" label="Pick dates" onclick={() => notBuilt('Picking dates')} />
-		<Button icon="tune" label="Filters" onclick={() => notBuilt('Filters')} />
+		<Button
+			appearance={filtered ? 'accent' : 'default'}
+			icon="tune"
+			label="Filter levels and geo points"
+			onclick={() => open('filter')}
+		/>
 		<Button icon="overflow" label="More" onclick={() => notBuilt('More actions')} />
 	</div>
 </div>

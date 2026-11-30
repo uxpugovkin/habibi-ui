@@ -4,7 +4,7 @@
 
 		Theme     Light · Dark · Olive · Olive Night  (Figma: Olive Night)
 		Right-to-left
-		Reset     puts back the slots, filters and folds of the start
+		Reset     puts back the slots, events, filters and folds of the start
 
 	It only changes `proto` and `schedule` (see prototype.svelte.js); the screen reacts to it.
 
@@ -13,7 +13,7 @@
 -->
 <script>
 	import { Button, Select, Switch } from '#lib';
-	import { proto, schedule, initialSlots, notify } from './prototype.svelte.js';
+	import { proto, schedule, resetSchedule, notify } from './prototype.svelte.js';
 
 	let open = $state(true);
 
@@ -25,14 +25,13 @@
 	];
 
 	function reset() {
-		schedule.slots = structuredClone(initialSlots);
-		schedule.schemes = [];
-		schedule.collapsed = [];
+		resetSchedule();
 		notify('Back to the start');
 	}
 </script>
 
-<aside class="panel" aria-label="Prototype states">
+<!-- Hidden while a drawer or dialog is open, so it never covers their buttons. -->
+<aside class="panel" aria-label="Prototype states" hidden={Boolean(schedule.panel)}>
 	{#if open}
 		<div class="panel__card">
 			<div class="panel__head">

@@ -1,5 +1,5 @@
 <!--
-	SCHEDULE GRID — the hierarchy on the left, one column per day, the slots of every store.
+	SCHEDULE GRID — the hierarchy on the left, two weeks of days, the slots of every store.
 
 	Figma:  madirect-habibi → "Data" (header "Grid" + body "Schedule"), mode = Schedule
 	        level · weekday · schedule-cell · timeslot · timeslot-actions · override-tag
@@ -8,105 +8,101 @@
 		<ScheduleGrid />
 
 	What it does:
-		- the day names and the hierarchy stay in view while the grid scrolls both ways
-		- Search keeps the rows whose name matches (with everything under them)
-		- a click on a row's name folds or unfolds what is under it
-		- a row that is not a store shows, for each day, the number of slots under it and
-		  the settings overridden under it. Its numbers follow the slots added and deleted
-		- a store shows its slots: + adds one, the bin deletes the day's slots,
-		  hover on a slot offers edit and delete. A past day is grey and read-only
-		- the scheme chips of the toolbar hide the slots of other schemes
+		- 14 days, Mon Jan 1 … Sun Jan 14, scrolled sideways; the day names and the hierarchy
+		  stay in view while the grid scrolls both ways
+		- the day columns are striped: dark, darker, dark, darker…
+		- a click on a row's name folds or unfolds what is under it; its ⋮ menu starts the bulk flows
+		- a row that is not a store shows, for each day, the number of slots under it and the
+		  settings overridden under it. Its numbers follow the slots added and deleted
+		- a store shows its events and slots: + creates a task, the bin deletes that day's slots,
+		  hover on a slot or event offers edit and delete. A past day is grey and read-only
+		- the scheme chosen in the toolbar hides the other schemes
+		- the filter hides levels; the row the search found is scrolled to and highlighted
 -->
 <script>
-	import { Button, Marker, TextInput } from '#lib';
-	import { days, levels } from './data.js';
-	import {
-		schedule,
-		initialSlots,
-		addSlot,
-		deleteSlot,
-		clearDay,
-		toggleRow,
-		notBuilt
-	} from './prototype.svelte.js';
+	import { tick } from 'svelte';
+	import { Button, Marker } from '#lib';
+	import { days, levels, storesUnder } from './data.js';
+	import { schedule, initialSlots, open, toggleRow } from './prototype.svelte.js';
 	import LevelRow from './LevelRow.svelte';
 	import OverrideTag from './OverrideTag.svelte';
+	import SearchBox from './SearchBox.svelte';
 	import Timeslot from './Timeslot.svelte';
 
-	let query = $state('');
+	let scroller;
+	let menuFor = $state('');
 
-	// The stores under every row, to keep the row's numbers in step with the slots.
-	const storesUnder = {};
-	function findStores(row) {
-		const found = row.store ? [row.id] : (row.children ?? []).flatMap(findStores);
-		storesUnder[row.id] = found;
-		return found;
-	}
-	levels.forEach(findStores);
-
-	/** The rows a search leaves: a match keeps everything under it; others stay for their matches. */
-	function search(rows, text) {
-		if (!text) return rows;
-		return rows.flatMap((row) => {
-			if (row.name.toLowerCase().includes(text)) return [row];
-			const children = search(row.children ?? [], text);
-			return children.length ? [{ ...row, children }] : [];
-		});
+	/** Brings a row into the middle of the view (after a search). */
+	async function scrollToRow(id) {
+		await tick();
+		scroller
+			?.querySelector(`[data-row="${CSS.escape(id)}"]`)
+			?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 	}
 
 	/** The tree as a flat list of visible rows, with the state of each nesting guide. */
-	function flatten(rows) {
+	function flatten() {
 		const list = [];
+		const visible = (row) =>
+			!schedule.hidden.includes(row.id) && (!row.archived || schedule.archived);
 		const walk = (items, ancestors) => {
-			for (const row of items) {
-				const open = row.children?.length && !schedule.collapsed.includes(row.id);
-				list.push({ row, ancestors });
-				if (open) walk(row.children, [...ancestors, row.id]);
+			for (const row of items.filter(visible)) {
+				const kids = (row.children ?? []).filter(visible);
+				const isOpen = kids.length > 0 && !schedule.collapsed.includes(row.id);
+				list.push({ row, ancestors, isOpen, hasKids: kids.length > 0 });
+				if (isOpen) walk(kids, [...ancestors, row.id]);
 			}
 		};
-		walk(rows, []);
+		walk(levels, []);
 
 		// The last visible row of each branch: that is where its guide finishes.
 		const last = {};
 		list.forEach((item, index) => item.ancestors.forEach((id) => (last[id] = index)));
 
-		return list.map((item, index) => {
-			const { row, ancestors } = item;
-			const open = row.children?.length && !schedule.collapsed.includes(row.id);
+		return list.map(({ row, ancestors, isOpen, hasKids }, index) => {
 			const guides = ancestors.map((id) => (last[id] === index ? 'finish' : 'middle'));
-			guides.push(open ? 'start' : 'closed');
-			return { row, guides, collapsed: !open && Boolean(row.children?.length) };
+			guides.push(isOpen ? 'start' : 'closed');
+			return { row, guides, collapsed: hasKids && !isOpen };
 		});
 	}
 
-	let rows = $derived(flatten(search(levels, query.trim().toLowerCase())));
+	let rows = $derived(flatten());
 
 	/** A row's number of slots that day: the made-up total, plus what was added or deleted. */
 	function slotCount(row, day) {
-		const change = storesUnder[row.id].reduce(
-			(sum, id) => sum + schedule.slots[id][day].length - initialSlots[id][day].length,
+		const change = storesUnder(row).reduce(
+			(sum, store) =>
+				sum + schedule.slots[store.id][day].length - initialSlots[store.id][day].length,
 			0
 		);
-		return (row.cells[day].count + change).toLocaleString('en-US');
+		return Math.max(row.cells[day].count + change, 0).toLocaleString('en-US');
 	}
 
-	function visibleSlots(storeId, day) {
-		const list = schedule.slots[storeId][day];
-		if (!schedule.schemes.length) return list;
-		return list.filter((slot) => schedule.schemes.includes(slot.scheme));
+	/** "Set individually for 14 slots" — made up from the row's numbers, the same every time. */
+	function overrideText(row, day, i) {
+		const n = 2 + ((row.cells[day].count * 7 + i * 3) % 13);
+		return `Set individually for ${n} slots`;
 	}
 
-	const columnClass = (day) => (day.past || day.weekend ? 'col--dim' : 'col--lit');
+	const matches = (ids) => !schedule.scheme || ids.includes(schedule.scheme);
+	const slotsOf = (storeId, d) => schedule.slots[storeId][d].filter((s) => matches([s.scheme]));
+	const eventsOf = (storeId, iso) =>
+		schedule.events.filter(
+			(e) => e.store === storeId && e.from <= iso && iso <= e.to && matches(e.schemes)
+		);
+
+	// Stripes: dark, darker, dark, darker…
+	const stripe = (d) => (d % 2 === 0 ? 'col--dark' : 'col--darker');
 </script>
 
 <div class="data">
-	<div class="grid hb-scroll">
+	<div class="grid hb-scroll" bind:this={scroller}>
 		<!-- Day names -->
 		<div class="head head--levels">
-			<TextInput big icon="search" label="Search" bind:value={query} />
+			<SearchBox onpick={scrollToRow} />
 		</div>
-		{#each days as day, d (day.label)}
-			<div class="head head--day {columnClass(day)}" class:head--last={d === days.length - 1}>
+		{#each days as day, d (day.iso)}
+			<div class="head {stripe(d)}" class:head--last={d === days.length - 1}>
 				<span
 					class="weekday hb-text-body-c"
 					class:weekday--today={day.today}
@@ -120,45 +116,66 @@
 
 		<!-- One line per visible level -->
 		{#each rows as { row, guides, collapsed }, r (row.id)}
-			<div class="levels">
-				<LevelRow {row} {guides} {collapsed} onToggle={() => toggleRow(row.id)} />
+			{@const found = schedule.found === row.id}
+			<div class="levels" class:found class:levels--menu={menuFor === row.id} data-row={row.id}>
+				<LevelRow
+					{row}
+					{guides}
+					{collapsed}
+					onToggle={() => toggleRow(row.id)}
+					menuOpen={menuFor === row.id}
+					onMenu={(on) => (menuFor = on ? row.id : '')}
+				/>
 			</div>
 
-			{#each days as day, d (day.label)}
+			{#each days as day, d (day.iso)}
 				{#if row.store}
-					{@const slots = visibleSlots(row.id, d)}
-					<div class="cell cell--slots {columnClass(day)}">
-						{#each slots as slot (slot.id)}
+					<div class="cell cell--slots {stripe(d)}" class:found>
+						{#each eventsOf(row.id, day.iso) as event (event.id)}
+							<Timeslot
+								{event}
+								past={day.past}
+								onedit={() => open('edit-event', { event })}
+								ondelete={() => open('delete-event', { event })}
+							/>
+						{/each}
+						{#each slotsOf(row.id, d) as slot (slot.id)}
 							<Timeslot
 								{slot}
 								past={day.past}
-								onedit={() => notBuilt('Editing a slot')}
-								ondelete={() => deleteSlot(row.id, d, slot.id)}
+								onedit={() => open('edit-slot', { store: row, day: d, slot })}
+								ondelete={() => open('delete-slot', { store: row, day: d, slot })}
 							/>
 						{/each}
 						{#if !day.past}
 							<div class="slot-actions">
-								<Button icon="plus" label="Add slot" onclick={() => addSlot(row.id, d)} />
+								<Button
+									icon="plus"
+									label="Create a task on {day.label}"
+									onclick={() => open('task', { store: row, day: d })}
+								/>
 								<Button
 									icon="delete"
 									label="Delete the slots of {day.label}"
 									disabled={!schedule.slots[row.id][d].length}
-									onclick={() => clearDay(row.id, d)}
+									onclick={() => open('bulk-delete', { level: row, from: day.iso, to: day.iso })}
 								/>
 							</div>
 						{/if}
 					</div>
 				{:else}
-					<div class="cell cell--count {columnClass(day)}">
+					<div class="cell cell--count {stripe(d)}" class:found>
 						<span class="cell__count hb-text-body-c">{slotCount(row, d)}</span>
-						{#each row.cells[d].overrides as type (type)}
-							<OverrideTag {type} past={day.past} below={r === 0} />
+						{#each row.cells[d].overrides as type, i (type)}
+							<OverrideTag {type} text={overrideText(row, d, i)} past={day.past} below={r === 0} />
 						{/each}
 					</div>
 				{/if}
 			{/each}
 		{:else}
-			<p class="nothing hb-text-body-c">Nothing is called “{query}”.</p>
+			<p class="nothing hb-text-body-c">
+				The filter hides every level. Open the filter and press Clear.
+			</p>
 		{/each}
 	</div>
 </div>
@@ -182,20 +199,18 @@
 
 	.grid {
 		display: grid;
-		grid-template-columns: 312px repeat(9, 200px);
-		grid-auto-rows: auto;
+		grid-template-columns: 312px repeat(14, 176px);
 		align-content: start;
 		height: 100%;
 		overflow: auto;
 		padding-bottom: 48px; /* the last row can scroll out of the fade */
 	}
 
-	/* ---------- Column colours ----------
-	   Days that can be planned are on the surface; past days and the weekend are darker. */
-	.col--lit {
+	/* ---------- Day stripes: dark, darker, dark, darker… ---------- */
+	.col--dark {
 		background: var(--uncolorful-grey-surface);
 	}
-	.col--dim {
+	.col--darker {
 		background: var(--uncolorful-grey-background);
 	}
 
@@ -214,9 +229,6 @@
 		padding: 12px;
 		background: var(--uncolorful-grey-surface);
 		border-start-start-radius: var(--radius-m);
-	}
-	.head--levels :global(.hb-field) {
-		width: 100%;
 	}
 	.head--last {
 		border-start-end-radius: var(--radius-m);
@@ -242,6 +254,10 @@
 		z-index: 1;
 		background: var(--uncolorful-grey-surface);
 	}
+	/* The row whose menu is open sits above the rows under it, so the menu is not covered. */
+	.levels--menu {
+		z-index: 4;
+	}
 
 	/* ---------- Day cells ---------- */
 	.cell--count {
@@ -266,6 +282,17 @@
 	.slot-actions {
 		display: flex;
 		gap: 4px;
+	}
+
+	/* ---------- The row the search found ("Found"), fading back ("Settled") ---------- */
+	.levels,
+	.cell {
+		transition: background-color 0.8s;
+	}
+	.levels.found,
+	.cell.found {
+		background: var(--boring-blue-90);
+		transition: none;
 	}
 
 	.nothing {
