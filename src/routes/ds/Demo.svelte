@@ -18,26 +18,37 @@
 
 	The grey box with the examples follows the "Arabic examples" switch:
 	it gets lang="ar" and dir="rtl" (see examples.svelte.js).
+
+	On a one-component page (/ds/button…) only the Demo whose title matches is drawn:
+	that page sets the "ds-only" context (see [component]/+page.svelte).
 -->
 <script>
+	import { getContext } from 'svelte';
 	import { examples, directionOf } from './examples.svelte.js';
+	import { slug } from './menu.js';
 
 	let { title, figma = '', about = '', column = false, fixed = false, more, children } = $props();
 
 	let lang = $derived(fixed ? 'en' : examples.lang);
+
+	// On a one-component page: the slug that page wants. On /ds: nothing, so all show.
+	const only = getContext('ds-only');
+	let shown = $derived(!only || only() === slug(title));
 </script>
 
-<section class="demo" id={title.toLowerCase().replaceAll(' ', '-')}>
-	<header>
-		<h3 class="hb-text-h3">{title}</h3>
-		{#if figma}<span class="hb-text-body-d">Figma page: {figma}</span>{/if}
-	</header>
-	{#if about}<p class="hb-text-body-c">{about}</p>{/if}
-	<div class="demo__stage" class:demo__stage--column={column} {lang} dir={directionOf(lang)}>
-		{@render children()}
-	</div>
-	{#if more}<p class="hb-text-body-c">{@render more()}</p>{/if}
-</section>
+{#if shown}
+	<section class="demo" id={slug(title)}>
+		<header>
+			<h3 class="hb-text-h3">{title}</h3>
+			{#if figma}<span class="hb-text-body-d">Figma page: {figma}</span>{/if}
+		</header>
+		{#if about}<p class="hb-text-body-c">{about}</p>{/if}
+		<div class="demo__stage" class:demo__stage--column={column} {lang} dir={directionOf(lang)}>
+			{@render children()}
+		</div>
+		{#if more}<p class="hb-text-body-c">{@render more()}</p>{/if}
+	</section>
+{/if}
 
 <style>
 	.demo {

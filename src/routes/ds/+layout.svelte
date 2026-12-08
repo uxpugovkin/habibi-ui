@@ -9,39 +9,17 @@
 	                     The docs text, the bar and the side menu stay English
 	                     (see examples.svelte.js and content.js).
 
-	To add a page to the side menu, add a line to `menu` or `guides` below.
+	The side menu lists every component (each has its own page, /ds/button…) and the
+	guides. To add a page to it, add a line to `menu` or `guides` in menu.js.
 -->
 <script>
 	import { examples } from './examples.svelte.js';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { Select, Switch, Button } from '#lib';
+	import { menu, guides, slug } from './menu.js';
 
 	let { children } = $props();
-
-	// Side menu, part 1: the components on the /ds page. Each name jumps to its <Demo>.
-	const menu = [
-		{ group: 'Foundations', items: ['Colours', 'Typography', 'Icons', 'Radius and shadows'] },
-		{ group: 'Basics', items: ['Button', 'Loader'] },
-		{
-			group: 'Forms',
-			items: ['TextInput', 'Select', 'MultiSelect', 'Checkbox', 'Radio', 'Switch', 'Slider']
-		},
-		{
-			group: 'Navigation',
-			items: ['Tabs', 'Chip', 'Segmented', 'FilterChip', 'SearchChip', 'Menu', 'Tree', 'Sidebar']
-		},
-		{
-			group: 'Status',
-			items: ['Tag', 'Badge', 'Marker', 'Notification', 'Tooltip', 'Skeleton', 'Avatar']
-		},
-		{ group: 'Data', items: ['Table', 'DragRow', 'EmptyState', 'Splitter'] }
-	];
-
-	// Side menu, part 2: longer write-ups that have a page of their own.
-	const guides = [
-		{ label: 'Tables', path: '/ds/tables' },
-		{ label: 'Table settings', path: '/ds/table-settings' }
-	];
 
 	const themes = [
 		{ value: 'light', label: 'Light' },
@@ -77,15 +55,23 @@
 		{#each menu as section}
 			<div class="hb-text-body-e-bold side__group">{section.group}</div>
 			{#each section.items as item}
-				<a class="hb-text-body-c" href="{resolve('/ds')}#{item.toLowerCase().replaceAll(' ', '-')}"
-					>{item}</a
+				{@const href = resolve('/ds/[component]', { component: slug(item) })}
+				<a
+					class="hb-text-body-c"
+					{href}
+					aria-current={page.url.pathname === href ? 'page' : undefined}>{item}</a
 				>
 			{/each}
 		{/each}
 
 		<div class="hb-text-body-e-bold side__group">Guidelines</div>
 		{#each guides as guide}
-			<a class="hb-text-body-c" href={resolve(guide.path)}>{guide.label}</a>
+			<a
+				class="hb-text-body-c"
+				href={resolve(guide.path)}
+				aria-current={page.url.pathname === resolve(guide.path) ? 'page' : undefined}
+				>{guide.label}</a
+			>
 		{/each}
 	</nav>
 
@@ -147,6 +133,11 @@
 	}
 	.side a:hover {
 		background: var(--uncolorful-grey-border);
+	}
+	/* The page you are on. */
+	.side a[aria-current='page'] {
+		background: var(--boring-blue-90);
+		color: var(--boring-blue-50);
 	}
 	/* Code (CSS names, class names) always reads left to right, also in right-to-left mode. */
 	.content :global(code) {
