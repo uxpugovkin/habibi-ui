@@ -49,6 +49,7 @@ src/
     +layout.svelte              the frame of every page; home and docs get the navigation
     SiteNav.svelte              the one navigation of the site: the library Sidebar with a tree
     +page.svelte                home page
+    home/                       the pictures of the home cards, one per prototype
     ds/                         the docs page  →  /ds
       sections/                 the examples, one file per group
       menu.js                   the list of everything: the navigation tree, component pages, home cards
@@ -133,7 +134,9 @@ Open any component file to see all of its options — they are listed in the com
 
 Make a folder in `src/routes/`, for example `src/routes/abac-to-be/+page.svelte` for the ABAC prototype.
 It is live at `/abac-to-be` on the site. Add it to `prototypes` in `src/routes/ds/menu.js`
-so it shows in the navigation and as a card on the home page.
+so it shows in the navigation and as a card on the home page. Its card picture is
+`src/routes/home/<id>.webp`: export the card from Figma ("homepage") already cropped, at 2×
+(744 × 656), and save it as a lossless WebP (`cwebp -lossless`).
 
 **A prototype opens in a new window.** Every link to a prototype — in the navigation tree,
 on a home card, anywhere on the site — opens it in a new browser window (`target="_blank"`).

@@ -1,19 +1,26 @@
 <!--
-	HOME PAGE — a greeting and a card for each guide and prototype.
+	HOME PAGE — a greeting and a card for each prototype.
 	The navigation next to it is the site's own (SiteNav, placed by +layout.svelte).
 
 	Figma:  habibi-library → "homepage"
 	        https://www.figma.com/design/8FWSbY8d6RouJYeI2acNsl/habibi-library?node-id=40008402-2
 
-	The cards come from ds/menu.js: the guides that have a `card` text, then every prototype.
+	The cards come from ds/menu.js (`prototypes`); the name on a card is its `card` text.
+	The picture of a card is home/<prototype id>.webp: the card exported from Figma, already
+	cropped, at twice its size (744 × 656) as a lossless WebP. A new prototype needs one.
 	The cards have no hover or pressed look yet (they come later from Figma).
 -->
 <script>
 	import { resolve } from '$app/paths';
-	import { guides, prototypes } from './ds/menu.js';
+	import { prototypes } from './ds/menu.js';
 	import picture from './home-picture.png';
 
-	const cards = [...guides.filter((g) => g.card), ...prototypes];
+	// Every picture in ./home, by prototype id.
+	const pictures = Object.fromEntries(
+		Object.entries(import.meta.glob('./home/*.webp', { eager: true, import: 'default' })).map(
+			([file, url]) => [file.slice('./home/'.length, -'.webp'.length), url]
+		)
+	);
 </script>
 
 <svelte:head>
@@ -32,16 +39,13 @@
 	</header>
 
 	<div class="cards">
-		{#each cards as card (card.id)}
-			<!-- Rule: a prototype opens in a new window; a guide opens here. -->
-			<a
-				class="card"
-				class:card--wide={card.wide}
-				href={resolve(card.path)}
-				target={prototypes.includes(card) ? '_blank' : undefined}
-				rel={prototypes.includes(card) ? 'noopener' : undefined}
-			>
-				<span class="card__title hb-text-body-a-bold">{card.card ?? card.label}</span>
+		{#each prototypes as card (card.id)}
+			<!-- Rule: a prototype opens in a new window. -->
+			<a class="card" href={resolve(card.path)} target="_blank" rel="noopener">
+				{#if pictures[card.id]}
+					<img class="card__picture" src={pictures[card.id]} alt="" width="372" height="328" />
+				{/if}
+				<span class="card__name hb-text-body-b">{card.card ?? card.label}</span>
 			</a>
 		{/each}
 	</div>
@@ -83,26 +87,36 @@
 		color: var(--uncolorful-grey-tertiary);
 	}
 
-	/* ---------- Cards: three columns, wide cards take two ---------- */
+	/* ---------- Cards: three columns, the picture fills the card, the name on top ---------- */
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 8px;
+		gap: 12px;
 	}
 	.card {
+		position: relative;
 		display: flex;
-		flex-direction: column;
-		min-height: 328px;
-		padding: 12px 16px;
+		align-items: flex-start;
+		height: 328px;
+		padding: 20px;
+		overflow: hidden;
 		border-radius: 8px;
 		background: var(--uncolorful-grey-background);
 		text-decoration: none;
 	}
-	.card--wide {
-		grid-column: span 2;
+	.card__picture {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: left top; /* cropped from the top left, as in Figma */
 	}
-	.card__title {
-		color: var(--pure-100);
-		opacity: 0.88;
+	.card__name {
+		position: relative;
+		padding: 6px 12px;
+		border-radius: var(--radius-full);
+		background: var(--uncolorful-grey-surface);
+		color: var(--uncolorful-grey-secondary);
 	}
 </style>

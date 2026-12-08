@@ -1,7 +1,7 @@
 /*
 	SITE MENU — the list of everything on the site, in one place.
 	The navigation tree (../SiteNav.svelte), the one-page-per-component route
-	([component]) and the cards of the home page all read it.
+	([component]) and the cards of the home page (a card per prototype) all read it.
 
 	Figma:  habibi-library → "homepage" → the side menu (groups and names as there)
 
@@ -14,8 +14,8 @@
 	               slug    its address: /ds/<slug>
 	guides       longer write-ups that have a page of their own
 	prototypes   one per prototype folder in src/routes
-	             (`card` = the text of its home card when not the label, `wide` = the card
-	              takes two of the three columns)
+	             `card` = the name on its home card, as in Figma (its picture is
+	             ../home/<id>.webp, see ../+page.svelte)
 
 	To document a new component: add its <Demo> to a section file, then an item here.
 	To add a prototype: add it to `prototypes`.
@@ -82,20 +82,19 @@ export const groups = [
 ];
 
 export const guides = [
-	{
-		id: 'tables',
-		label: 'Tables',
-		card: 'All you need to know about tables',
-		wide: true,
-		path: '/ds/tables'
-	},
+	{ id: 'tables', label: 'Tables', path: '/ds/tables' },
 	{ id: 'table-settings', label: 'Table Settings', path: '/ds/table-settings' }
 ];
 
 export const prototypes = [
-	{ id: 'abac-to-be', label: 'ABAC (to be)', path: '/abac-to-be' },
-	{ id: 'edit-attributes', label: 'ABAC (edit mode)', path: '/edit-attributes' },
-	{ id: 'rego-playground', label: 'Rego-playground', wide: true, path: '/rego-playground' }
+	{ id: 'abac-to-be', label: 'ABAC (to be)', card: 'abac-to-be', path: '/abac-to-be' },
+	{
+		id: 'edit-attributes',
+		label: 'ABAC (edit mode)',
+		card: 'abac-edit-attributes',
+		path: '/edit-attributes'
+	},
+	{ id: 'rego-playground', label: 'Rego-playground', card: 'rego-v1', path: '/rego-playground' }
 ];
 
 /** Every component, as { label, title, slug }. */
