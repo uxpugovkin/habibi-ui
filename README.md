@@ -134,6 +134,11 @@ Open any component file to see all of its options — they are listed in the com
 Make a folder in `src/routes/`, for example `src/routes/abac-to-be/+page.svelte` for the ABAC prototype.
 It is live at `/abac-to-be` on the site. Add it to `prototypes` in `src/routes/ds/menu.js`
 so it shows in the navigation and as a card on the home page.
+
+**A prototype opens in a new window.** Every link to a prototype — in the navigation tree,
+on a home card, anywhere on the site — opens it in a new browser window (`target="_blank"`).
+A prototype is a product screen of its own, so the site stays open behind it. Pages of
+the site itself (the docs, the guides) open in the same window.
 Import components from `#lib`. If the prototype needs a component that does not exist yet,
 add it to the design system first, then use it.
 

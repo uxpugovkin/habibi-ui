@@ -10,6 +10,7 @@
 
 	The tree is the library Tree, filled from ds/menu.js. Picking an item opens its page;
 	the item of the page you are on is highlighted. All groups start open, as in Figma.
+	Prototypes open in a new window (see README → "Add a prototype").
 -->
 <script>
 	import { goto } from '$app/navigation';
@@ -40,11 +41,29 @@
 			id: 'prototypes',
 			label: 'Prototypes',
 			open: true,
-			children: prototypes.map((p) => ({ id: resolve(p.path), label: p.label, icon: 'link' }))
+			children: prototypes.map((p) => ({
+				id: resolve(p.path),
+				label: p.label,
+				icon: 'link',
+				newWindow: true
+			}))
 		}
 	];
 
 	let current = $derived(page.url.pathname.replace(/\/$/, ''));
+
+	// Rule: a prototype opens in a new window (it is a product of its own, not a page of
+	// the site). The site stays where it was, so the tree is redrawn to drop the selection.
+	let opened = $state(0);
+	function openNode(node) {
+		if (!node) return;
+		if (node.newWindow) {
+			window.open(node.id, '_blank', 'noopener');
+			opened++;
+		} else {
+			goto(node.id);
+		}
+	}
 </script>
 
 <aside class="nav hb-scroll">
@@ -56,8 +75,8 @@
 		</span>
 	</a>
 	<nav class="nav__tree" aria-label="Habibi-UI">
-		{#key current}
-			<Tree {nodes} selected={current} onselect={(node) => node && goto(node.id)} />
+		{#key `${current} ${opened}`}
+			<Tree {nodes} selected={current} onselect={openNode} />
 		{/key}
 	</nav>
 </aside>

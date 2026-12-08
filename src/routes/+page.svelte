@@ -33,7 +33,14 @@
 
 	<div class="cards">
 		{#each cards as card (card.id)}
-			<a class="card" class:card--wide={card.wide} href={resolve(card.path)}>
+			<!-- Rule: a prototype opens in a new window; a guide opens here. -->
+			<a
+				class="card"
+				class:card--wide={card.wide}
+				href={resolve(card.path)}
+				target={prototypes.includes(card) ? '_blank' : undefined}
+				rel={prototypes.includes(card) ? 'noopener' : undefined}
+			>
 				<span class="card__title hb-text-body-a-bold">{card.card ?? card.label}</span>
 			</a>
 		{/each}
