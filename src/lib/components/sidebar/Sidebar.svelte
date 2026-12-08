@@ -4,6 +4,7 @@
 	It can be collapsed to a narrow strip of icons: a click on the person does it.
 
 	Figma:  habibi-library → page "sidebar" (Collapsed = False / True, RTL = False / True)
+	        and "sidebar-tree" (a tree in place of the sections, no person: the Habibi-UI site)
 
 	Use:
 		<script>
@@ -32,7 +33,7 @@
 		items       the sections. Each one: { id, label, icon }
 		active      the id of the section you are in (it is highlighted)
 		onselect    called with the item when a section is clicked. Moving there is up to the page
-		name        the signed-in person
+		name        the signed-in person. Without it the person (and the line above it) is not shown
 		role        their role (shown in capitals)
 		photo       their photo (optional; without it a profile icon is shown)
 		collapsed   true = only icons, 56px wide. Use bind:collapsed — a click on the person
@@ -41,6 +42,13 @@
 	Snippets (optional):
 		logo        the product logo. Default: the habibi mark
 		select      something under the header, e.g. a "Current domain" box. Hidden while collapsed
+		menu        your own menu in place of the sections, e.g. a <Tree>. The sidebar then takes
+		            the look of "sidebar-tree" in Figma (the background colour of the page).
+		            Then `items`, `active` and `onselect` are not needed:
+
+		              <Sidebar title="Habibi-UI" subtitle="by Konstantin P">
+		                {#snippet menu()}<Tree {nodes} {selected} {onselect} />{/snippet}
+		              </Sidebar>
 
 	While collapsed, each section shows its name when the mouse is over it.
 	On right-to-left pages the arrow by the person points the other way by itself.
@@ -61,11 +69,16 @@
 		collapsed = $bindable(false),
 		logo,
 		select,
+		menu,
 		class: extraClass = ''
 	} = $props();
 </script>
 
-<aside class="hb-sidebar {extraClass}" class:hb-sidebar--collapsed={collapsed}>
+<aside
+	class="hb-sidebar {extraClass}"
+	class:hb-sidebar--collapsed={collapsed}
+	class:hb-sidebar--tree={menu}
+>
 	<div class="hb-sidebar__header">
 		<div class="hb-sidebar__logo">
 			{#if logo}
@@ -90,48 +103,54 @@
 	<div class="hb-sidebar__menu">
 		{#if select && !collapsed}{@render select()}{/if}
 
-		<nav class="hb-sidebar__items" aria-label={title}>
-			{#each items as item (item.id)}
-				<button
-					class="hb-sidebar__item"
-					class:hb-sidebar__item--active={item.id === active}
-					type="button"
-					aria-current={item.id === active ? 'page' : undefined}
-					aria-label={collapsed ? item.label : undefined}
-					title={collapsed ? item.label : undefined}
-					onclick={() => onselect?.(item)}
-				>
-					<span class="hb-sidebar__icon"><Icon name={item.icon} size={20} /></span>
-					{#if !collapsed}<span>{item.label}</span>{/if}
-				</button>
-			{/each}
-		</nav>
+		{#if menu}
+			{@render menu()}
+		{:else}
+			<nav class="hb-sidebar__items" aria-label={title}>
+				{#each items as item (item.id)}
+					<button
+						class="hb-sidebar__item"
+						class:hb-sidebar__item--active={item.id === active}
+						type="button"
+						aria-current={item.id === active ? 'page' : undefined}
+						aria-label={collapsed ? item.label : undefined}
+						title={collapsed ? item.label : undefined}
+						onclick={() => onselect?.(item)}
+					>
+						<span class="hb-sidebar__icon"><Icon name={item.icon} size={20} /></span>
+						{#if !collapsed}<span>{item.label}</span>{/if}
+					</button>
+				{/each}
+			</nav>
+		{/if}
 	</div>
 
-	<div class="hb-sidebar__divider"></div>
+	{#if name}
+		<div class="hb-sidebar__divider"></div>
 
-	<!-- The person. A click collapses or expands the menu. -->
-	<button
-		class="hb-sidebar__person"
-		type="button"
-		aria-expanded={!collapsed}
-		aria-label={collapsed ? 'Expand the menu' : 'Collapse the menu'}
-		title={collapsed ? name : undefined}
-		onclick={() => (collapsed = !collapsed)}
-	>
-		{#if photo}
-			<img class="hb-sidebar__photo" src={photo} alt="" />
-		{:else}
-			<span class="hb-sidebar__photo"><Icon name="profile" size={20} /></span>
-		{/if}
-		{#if !collapsed}
-			<span class="hb-sidebar__who">
-				<span class="hb-sidebar__name">{name}</span>
-				<span class="hb-sidebar__role">{role}</span>
+		<!-- The person. A click collapses or expands the menu. -->
+		<button
+			class="hb-sidebar__person"
+			type="button"
+			aria-expanded={!collapsed}
+			aria-label={collapsed ? 'Expand the menu' : 'Collapse the menu'}
+			title={collapsed ? name : undefined}
+			onclick={() => (collapsed = !collapsed)}
+		>
+			{#if photo}
+				<img class="hb-sidebar__photo" src={photo} alt="" />
+			{:else}
+				<span class="hb-sidebar__photo"><Icon name="profile" size={20} /></span>
+			{/if}
+			{#if !collapsed}
+				<span class="hb-sidebar__who">
+					<span class="hb-sidebar__name">{name}</span>
+					<span class="hb-sidebar__role">{role}</span>
+				</span>
+			{/if}
+			<span class="hb-sidebar__arrow">
+				<Icon name={collapsed ? 'chevron-right' : 'chevron-left'} size={20} />
 			</span>
-		{/if}
-		<span class="hb-sidebar__arrow">
-			<Icon name={collapsed ? 'chevron-right' : 'chevron-left'} size={20} />
-		</span>
-	</button>
+		</button>
+	{/if}
 </aside>

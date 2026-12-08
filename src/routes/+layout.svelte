@@ -10,7 +10,6 @@
 <script>
 	import '#lib/tokens/index.css';
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { countVisit } from './goatcounter.js';
 	import SiteNav from './SiteNav.svelte';
@@ -19,10 +18,9 @@
 
 	afterNavigate((navigation) => countVisit(navigation));
 
-	const trim = (path) => path.replace(/\/$/, '');
-	let withNav = $derived(
-		trim(page.url.pathname) === trim(resolve('/')) || page.url.pathname.startsWith(resolve('/ds'))
-	);
+	// By route, not by address: the address has the site's base path in front, and while the
+	// pages are built into HTML the paths are relative. The route is the same everywhere.
+	let withNav = $derived(page.route.id === '/' || !!page.route.id?.startsWith('/ds'));
 </script>
 
 <svelte:head>

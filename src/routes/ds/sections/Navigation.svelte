@@ -161,6 +161,20 @@
 	</div>
 </Demo>
 
+<Demo
+	title="Sidebar, with a tree"
+	figma="sidebar → sidebar-tree"
+	about="Your own menu in place of the sections, and no person: the side menu of this site."
+>
+	<div class="sidebar">
+		<Sidebar title="Habibi-UI" subtitle="by Konstantin P">
+			{#snippet menu()}
+				<Tree nodes={tree} selected={node} onselect={(n) => n && (node = n.id)} />
+			{/snippet}
+		</Sidebar>
+	</div>
+</Demo>
+
 <style>
 	.tree {
 		width: 240px;

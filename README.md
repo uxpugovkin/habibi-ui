@@ -47,7 +47,7 @@ src/
 
   routes/                       THE SITE
     +layout.svelte              the frame of every page; home and docs get the navigation
-    SiteNav.svelte              the one navigation of the site: the Habibi mark + a tree
+    SiteNav.svelte              the one navigation of the site: the library Sidebar with a tree
     +page.svelte                home page
     ds/                         the docs page  →  /ds
       sections/                 the examples, one file per group

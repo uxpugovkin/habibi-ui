@@ -7,6 +7,8 @@
      menu      the optional select, then the items  (collapsed: icons only)
      divider   a 1px line
      person    photo, name and role, an arrow       (collapsed: photo over the arrow)
+
+   With a `menu` of its own (a tree) it is "sidebar-tree" in Figma: --tree below.
    ========================================================================== */
 
 .hb-sidebar {
@@ -22,6 +24,10 @@
 }
 .hb-sidebar--collapsed {
 	width: 56px;
+}
+/* "sidebar-tree": the same, on the background colour of the page. */
+.hb-sidebar--tree {
+	background: var(--uncolorful-grey-background);
 }
 
 /* ---------- Header ---------- */
