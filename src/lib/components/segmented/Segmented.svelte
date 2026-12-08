@@ -3,7 +3,7 @@
 	A row of pills in a grey tray where exactly ONE is chosen —
 	for switching a view mode, like "List · Grid" or "Read · Comparison".
 
-	Figma:  habibi-library → page "chips" → "segment" and "segment-group"
+	Figma:  habibi-library → page "segmented" → "segment" and "segment-group"
 
 	Use:
 		<Segmented

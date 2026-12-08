@@ -3,7 +3,7 @@
 	A box to type several short texts into. Each one becomes a tag in the box;
 	the × on a tag removes it.
 
-	Figma:  habibi-library → page "input" → "combobox" (filled: tags in the box)
+	Figma:  habibi-library → page "multi-select" → "combobox" (filled: tags in the box)
 
 	Use:
 		<TagInput label="Languages" placeholder="Type and press Enter" bind:value={languages} />

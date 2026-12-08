@@ -2,7 +2,7 @@
 	LOADER
 	A small spinning circle that says "please wait".
 
-	Figma:  habibi-library → page "icons" → "loader"
+	Figma:  habibi-library → page "loader" → "loader"
 
 	Use:
 		<Loader />

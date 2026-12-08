@@ -3,7 +3,7 @@
 	A box that opens a list to pick SEVERAL options from.
 	The chosen options are shown in the box as tags.
 
-	Figma:  habibi-library → page "input" → "combobox"
+	Figma:  habibi-library → page "multi-select" → "combobox"
 
 	Use:
 		<MultiSelect

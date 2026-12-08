@@ -154,26 +154,32 @@ npm run package      # builds dist/
 
 ## What was moved from Figma
 
-| Figma page                             | In code                                        |
-| -------------------------------------- | ---------------------------------------------- |
-| colour                                 | `tokens/colours.css` (4 themes)                |
-| typo                                   | `tokens/typography.css`                        |
-| radius variables, shadow styles        | `tokens/sizes.css`                             |
-| icons                                  | `Icon` (105 icons), `Loader`                   |
-| button                                 | `Button` (also covers icon-button)             |
-| input                                  | `TextInput`, `Select`, `MultiSelect`           |
-| checkbox, radio-button, switch, slider | `Checkbox`, `Radio`, `Switch`, `Slider`        |
-| tabs                                   | `Tabs`                                         |
-| chips                                  | `Chip`, `Segmented`, `FilterChip`              |
-| avatar, badge, marker, tag             | `Avatar`, `Badge`, `Marker`, `Tag`             |
-| notification, tooltip, skeleton        | `Notification`, `Tooltip`, `Skeleton`          |
-| table                                  | `Table`, `TableToolbar`                        |
-| drag-row                               | `DragRow`                                      |
-| splitter                               | `Splitter`                                     |
-| Drop List                              | `Menu`, `MenuItem`                             |
-| Empty                                  | `EmptyState` (with the monkey mascot, 5 types) |
-| Tree                                   | `Tree`                                         |
-| Sidebar                                | `Sidebar` (expanded and collapsed)             |
+| Figma page                                 | In code                                         |
+| ------------------------------------------ | ----------------------------------------------- |
+| colour                                     | `tokens/colours.css` (4 themes)                 |
+| typo                                       | `tokens/typography.css`                         |
+| radius variables, shadow styles            | `tokens/sizes.css`                              |
+| icons                                      | `Icon` (105 icons)                              |
+| loader                                     | `Loader`                                        |
+| button                                     | `Button` (also covers icon-button)              |
+| inputs                                     | `TextInput`                                     |
+| select                                     | `Select`                                        |
+| multi-select                               | `MultiSelect`, `TagInput` (the "combobox")      |
+| checkbox, radio, switch, slider            | `Checkbox`, `Radio`, `Switch`, `Slider`         |
+| chips, segmented, filter-chip, search-chip | `Chip`, `Segmented`, `FilterChip`, `SearchChip` |
+| tabs                                       | `Tabs`                                          |
+| avatar, badge, marker, tag                 | `Avatar`, `Badge`, `Marker`, `Tag`              |
+| notification, tooltip, skeleton            | `Notification`, `Tooltip`, `Skeleton`           |
+| table                                      | `Table`, `TableToolbar`                         |
+| drag-and-drop                              | `DragRow`                                       |
+| splitter                                   | `Splitter`                                      |
+| menu                                       | `Menu`, `MenuItem`                              |
+| empty-screens                              | `EmptyState` (with the monkey mascot, 5 types)  |
+| tree                                       | `Tree`                                          |
+| sidebar                                    | `Sidebar` (expanded and collapsed)              |
+
+The Figma pages are named and ordered like the site's navigation: one page per component,
+Data Input and Data Output sorted A–Z.
 
 **Not moved yet:** Date Picker, Charts, Messages, browser frame, and a few variants
 (split-button, inline-input, combobox, vertical slider, flag and file-type icons).

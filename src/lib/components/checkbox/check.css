@@ -1,6 +1,6 @@
 /* ==========================================================================
    CHECK ROW — the shared look of Checkbox and Radio.
-   Figma: habibi-library → pages "checkbox" and "radio-button"
+   Figma: habibi-library → pages "checkbox" and "radio"
 
    A row = [icon] [title + optional subtitle]. The whole row is clickable.
    The real <input> is hidden; the icon shows whether it is on or off.

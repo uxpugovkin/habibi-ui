@@ -3,7 +3,7 @@
 	What a screen shows when there is nothing to show: the monkey mascot,
 	a title, one line of explanation and (optionally) a button.
 
-	Figma:  habibi-library → page "Empty" → "empty-state"
+	Figma:  habibi-library → page "empty-screens" → "empty-state"
 
 	Use — pick a type and you get its mascot and its texts:
 		<EmptyState type="not-found">

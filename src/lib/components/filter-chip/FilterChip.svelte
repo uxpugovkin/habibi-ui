@@ -3,7 +3,7 @@
 	A pill above a table that opens a filter ("Status ▾").
 	Once a value is chosen it turns blue and shows it ("Status Active ×").
 
-	Figma:  habibi-library → page "chips" → "filter-tag"
+	Figma:  habibi-library → page "filter-chip" → "filter-tag"
 
 	Use:
 		<FilterChip name="Status" value={status} onclick={openStatusMenu} onclear={() => (status = '')} />

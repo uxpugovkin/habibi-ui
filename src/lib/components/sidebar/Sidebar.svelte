@@ -3,7 +3,7 @@
 	The side menu of a product: logo and name, the sections, and the signed-in person.
 	It can be collapsed to a narrow strip of icons: a click on the person does it.
 
-	Figma:  habibi-library → "Sidebar" (Collapsed = False / True, RTL = False / True)
+	Figma:  habibi-library → page "sidebar" (Collapsed = False / True, RTL = False / True)
 
 	Use:
 		<script>

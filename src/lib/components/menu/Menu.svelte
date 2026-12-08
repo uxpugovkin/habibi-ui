@@ -3,7 +3,7 @@
 	A floating card with a list of choices (Figma calls it "drop-list").
 	Put MenuItem rows inside.
 
-	Figma:  habibi-library → page "Drop List" → "drop-list"
+	Figma:  habibi-library → page "menu" → "drop-list"
 
 	Use:
 		<Menu>

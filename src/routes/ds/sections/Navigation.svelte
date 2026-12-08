@@ -79,18 +79,14 @@
 	<Chip disabled>{t.disabled}</Chip>
 </Demo>
 
-<Demo
-	title="Segmented"
-	figma="chips → segment-group"
-	about="Exactly one of a few options is chosen."
->
+<Demo title="Segmented" figma="segmented" about="Exactly one of a few options is chosen.">
 	<Segmented bind:value={view} options={t.views} />
 	<Segmented value="week" options={t.periods} disabled />
 </Demo>
 
 <Demo
 	title="FilterChip"
-	figma="chips → filter-tag"
+	figma="filter-chip"
 	about="Opens a filter. Turns blue and shows the value once something is chosen."
 >
 	<FilterChip
@@ -106,7 +102,7 @@
 
 <Demo
 	title="SearchChip"
-	figma="Tables Guide → Search and filter"
+	figma="search-chip"
 	about="The search of a table toolbar: a small button, then a box to type in, then a blue chip. Click it, type, press Enter."
 >
 	<SearchChip bind:value={query} placeholder={t.search} clearLabel={t.clearSearch} />
@@ -116,7 +112,7 @@
 
 <Demo
 	title="Menu"
-	figma="Drop List"
+	figma="menu"
 	about="A floating list of choices. Menu draws the card; the page decides when to show it."
 >
 	<Menu label={t.actions}>
@@ -133,7 +129,7 @@
 	</Menu>
 </Demo>
 
-<Demo title="Tree" figma="Tree" about="Folders open and close; a file can be selected.">
+<Demo title="Tree" figma="tree" about="Folders open and close; a file can be selected.">
 	<div class="tree">
 		<Tree bind:selected={node} nodes={tree} />
 	</div>
@@ -141,7 +137,7 @@
 
 <Demo
 	title="Sidebar"
-	figma="Sidebar"
+	figma="sidebar"
 	about="Click the person at the bottom to collapse the menu to icons, and again to open it."
 >
 	<div class="sidebar">

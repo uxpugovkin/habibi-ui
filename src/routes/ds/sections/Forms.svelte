@@ -31,7 +31,7 @@
 
 <Demo
 	title="TextInput"
-	figma="input → text-input"
+	figma="inputs → text-input"
 	about="One line of text. States: hover, focus, error, disabled."
 >
 	<div class="grid">
@@ -45,7 +45,7 @@
 	</div>
 </Demo>
 
-<Demo title="Select" figma="input → select" about="Pick one option from a list.">
+<Demo title="Select" figma="select" about="Pick one option from a list.">
 	<div class="grid">
 		<Select
 			label={t.attributesType}
@@ -62,7 +62,7 @@
 
 <Demo
 	title="MultiSelect"
-	figma="input → combobox"
+	figma="multi-select → combobox"
 	about="Pick several options from a list. The chosen ones are shown as tags; the box grows when they need more lines. With `summary` the box only says how many are chosen, and options may have a second line."
 >
 	<div class="grid">
@@ -106,7 +106,7 @@
 
 <Demo
 	title="TagInput"
-	figma="input → combobox"
+	figma="multi-select → combobox"
 	about="Type several short texts: Enter turns each one into a tag, the × on a tag removes it."
 >
 	<div class="grid">
@@ -124,7 +124,7 @@
 	<Checkbox checked disabled>{t.disabled}</Checkbox>
 </Demo>
 
-<Demo title="Radio" figma="radio-button" about="One choice out of a group.">
+<Demo title="Radio" figma="radio" about="One choice out of a group.">
 	<Radio bind:group={plan} value="free">{t.free}</Radio>
 	<Radio bind:group={plan} value="pro" subtitle={t.billedYearly}>{t.pro}</Radio>
 	<Radio bind:group={plan} value="team" disabled>{t.team}</Radio>

@@ -2,7 +2,7 @@
 	TEXT INPUT
 	A box to type one line of text into.
 
-	Figma:  habibi-library → page "input" → "text-input"
+	Figma:  habibi-library → page "inputs" → "text-input"
 
 	Use:
 		<TextInput label="Email" placeholder="name@company.com" bind:value={email} />

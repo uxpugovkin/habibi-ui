@@ -1,6 +1,6 @@
 /* ==========================================================================
    MULTI-SELECT — see MultiSelect.svelte for how to use it.
-   Figma: habibi-library → page "input" → "combobox"
+   Figma: habibi-library → page "multi-select" → "combobox"
 
    The box itself (label, colours, hover / focus / error / disabled) is the
    shared FIELD from ../field/field.css. This file only adds what is special:

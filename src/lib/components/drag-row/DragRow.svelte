@@ -3,7 +3,7 @@
 	One row of a list the person can put in their own order — e.g. the columns in
 	table settings: a grip to drag it by, its name, and a show / hide switch.
 
-	Figma:  habibi-library → "drag-row"
+	Figma:  habibi-library → page "drag-and-drop" → "drag-row"
 
 	Use:
 		<DragRow label="Status" bind:visible={column.visible} />

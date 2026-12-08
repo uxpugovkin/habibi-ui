@@ -2,7 +2,7 @@
 	TREE
 	A list of folders and files. Folders open and close; a file can be selected.
 
-	Figma:  habibi-library → page "Tree"
+	Figma:  habibi-library → page "tree"
 
 	Use:
 		<Tree

@@ -94,7 +94,7 @@
 
 <Demo
 	title="DragRow"
-	figma="drag-row"
+	figma="drag-and-drop"
 	about="Drag a row by its grip to reorder; show or hide it with the switch. Here at least 2 must stay visible."
 >
 	<div class="drag-rows">
@@ -104,7 +104,7 @@
 
 <Demo
 	title="EmptyState"
-	figma="Empty"
+	figma="empty-screens"
 	about="What a screen shows when there is nothing to show. Five situations, each with its own monkey."
 >
 	{#each emptyTypes as item}

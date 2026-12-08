@@ -2,7 +2,7 @@
 	MENU ITEM
 	One row inside a Menu.
 
-	Figma:  habibi-library → page "Drop List" → "drop-list/.meta/row"
+	Figma:  habibi-library → page "menu" → "drop-list/.meta/row"
 
 	Use:
 		<MenuItem onclick={open}>Open</MenuItem>

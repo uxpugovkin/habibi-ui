@@ -59,7 +59,7 @@
 	</div>
 </Demo>
 
-<Demo title="Loader" figma="icons → loader" about="Says “please wait”.">
+<Demo title="Loader" figma="loader" about="Says “please wait”.">
 	<Loader label={t.loading} />
 	<Loader size={16} label={t.loading} />
 </Demo>

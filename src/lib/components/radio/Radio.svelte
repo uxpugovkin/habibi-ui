@@ -2,7 +2,7 @@
 	RADIO
 	One option out of a group. Picking one un-picks the others.
 
-	Figma:  habibi-library → page "radio-button"
+	Figma:  habibi-library → page "radio"
 
 	Use (all radios of one question share the same bind:group):
 		<Radio bind:group={plan} value="free">Free</Radio>

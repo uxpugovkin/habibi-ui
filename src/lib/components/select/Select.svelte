@@ -2,7 +2,7 @@
 	SELECT
 	A box that opens a list to pick ONE option from.
 
-	Figma:  habibi-library → page "input" → "select"
+	Figma:  habibi-library → page "select" → "select"
 
 	Use:
 		<Select
