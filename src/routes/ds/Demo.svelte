@@ -33,7 +33,8 @@
 
 	// On a one-component page: the slug that page wants. On /ds: nothing, so all show.
 	const only = getContext('ds-only');
-	let shown = $derived(!only || only() === slug(title));
+	// "Splitter, horizontal" belongs to the Splitter page: the name before a comma counts.
+	let shown = $derived(!only || only() === slug(title.split(',')[0]));
 </script>
 
 {#if shown}
@@ -55,8 +56,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
-		/* When you jump here from the side menu, leave room for the sticky top bar. */
-		scroll-margin-top: 72px;
+		/* When you jump here with a link (/ds#button), leave a little room above. */
+		scroll-margin-top: 24px;
 	}
 	header {
 		display: flex;

@@ -1,42 +1,102 @@
 /*
-	DOCS MENU — the list of everything the docs show, in one place.
-	The docs side menu (+layout.svelte), the one-page-per-component route ([component])
-	and the home page all read it.
+	SITE MENU — the list of everything on the site, in one place.
+	The navigation tree (../SiteNav.svelte), the one-page-per-component route
+	([component]) and the cards of the home page all read it.
 
-	menu     the components, in groups. Each name is the title of its <Demo>
-	guides   longer write-ups that have a page of their own
-	slug     a <Demo> title → its address: "Radius and shadows" → "radius-and-shadows"
-	         (/ds/radius-and-shadows is its page, /ds#radius-and-shadows its place on /ds)
+	Figma:  habibi-library → "homepage" → the side menu (groups and names as there)
 
-	To document a new component: add its <Demo> to a section file, then its title here.
+	groups       the components, in the groups of the Figma menu: Data Input (things that
+	             take what the person enters or chooses), Data Output (things that show).
+	             Inside those two groups the items are sorted A–Z by their menu name, here
+	             in code — add a new one anywhere in its group. Each item:
+	               label   the name in the menu
+	               title   the title of its <Demo> in ./sections (when it differs from label)
+	               slug    its address: /ds/<slug>
+	guides       longer write-ups that have a page of their own
+	prototypes   one per prototype folder in src/routes
+	             (`card` = the text of its home card when not the label, `wide` = the card
+	              takes two of the three columns)
+
+	To document a new component: add its <Demo> to a section file, then an item here.
+	To add a prototype: add it to `prototypes`.
 */
 
-export const menu = [
-	{ group: 'Foundations', items: ['Colours', 'Typography', 'Icons', 'Radius and shadows'] },
-	{ group: 'Basics', items: ['Button', 'Loader'] },
+/** A <Demo> title → its address: "Radius and shadows" → "radius-and-shadows". */
+export const slug = (title) => title.toLowerCase().replaceAll(' ', '-');
+
+const item = (label, title = label) => ({ label, title, slug: slug(title) });
+const byName = (items) => items.sort((a, b) => a.label.localeCompare(b.label));
+
+export const groups = [
 	{
-		group: 'Forms',
-		items: ['TextInput', 'Select', 'MultiSelect', 'Checkbox', 'Radio', 'Switch', 'Slider']
+		id: 'foundations',
+		label: 'Foundations',
+		items: [
+			item('Colors', 'Colours'),
+			item('Icons'),
+			item('Typo', 'Typography'),
+			item('Shadows', 'Radius and shadows')
+		]
 	},
 	{
-		group: 'Navigation',
-		items: ['Tabs', 'Chip', 'Segmented', 'FilterChip', 'SearchChip', 'Menu', 'Tree', 'Sidebar']
+		id: 'data-input',
+		label: 'Data Input',
+		items: byName([
+			item('Button'),
+			item('Inputs', 'TextInput'),
+			item('Select'),
+			item('MultiSelect'),
+			item('Checkbox'),
+			item('Chips', 'Chip'),
+			item('Segmented'),
+			item('FilterChip'),
+			item('SearchChip'),
+			item('Radio'),
+			item('Switch'),
+			item('Slider'),
+			item('TagInput')
+		])
 	},
 	{
-		group: 'Status',
-		items: ['Tag', 'Badge', 'Marker', 'Notification', 'Tooltip', 'Skeleton', 'Avatar']
-	},
-	{ group: 'Data', items: ['Table', 'DragRow', 'EmptyState', 'Splitter'] }
+		id: 'data-output',
+		label: 'Data Output',
+		items: byName([
+			item('Avatar'),
+			item('Badge'),
+			item('Empty Screens', 'EmptyState'),
+			item('Loader'),
+			item('Marker'),
+			item('Menu'),
+			item('Tag'),
+			item('Notification'),
+			item('Tabs'),
+			item('Table'),
+			item('Tooltip'),
+			item('Tree'),
+			item('Sidebar'),
+			item('Skeleton'),
+			item('Splitter'),
+			item('Drag and Drop', 'DragRow')
+		])
+	}
 ];
 
 export const guides = [
-	{ label: 'Tables', path: '/ds/tables' },
-	{ label: 'Table settings', path: '/ds/table-settings' }
+	{
+		id: 'tables',
+		label: 'Tables',
+		card: 'All you need to know about tables',
+		wide: true,
+		path: '/ds/tables'
+	},
+	{ id: 'table-settings', label: 'Table Settings', path: '/ds/table-settings' }
 ];
 
-export const slug = (title) => title.toLowerCase().replaceAll(' ', '-');
+export const prototypes = [
+	{ id: 'abac-to-be', label: 'ABAC (to be)', path: '/abac-to-be' },
+	{ id: 'edit-attributes', label: 'ABAC (edit mode)', path: '/edit-attributes' },
+	{ id: 'rego-playground', label: 'Rego-playground', wide: true, path: '/rego-playground' }
+];
 
-/** Every component, as { title, slug }. */
-export const components = menu.flatMap((section) =>
-	section.items.map((title) => ({ title, slug: slug(title) }))
-);
+/** Every component, as { label, title, slug }. */
+export const components = groups.flatMap((group) => group.items);

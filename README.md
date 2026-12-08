@@ -3,7 +3,8 @@
 The **habibi-library** design system, moved from Figma into code — plus the prototypes built with it.
 
 - **Design system** → `src/lib` (tokens + Svelte components)
-- **Live docs** → the `/ds` page: every token and component, in all four themes and in right-to-left
+- **Live docs** → one page per component (`/ds/button`, …) and the long `/ds` page with all of them.
+  The theme and right-to-left switches are off for now; they come back later
 - **Prototypes** → one folder each under `src/routes` (`/abac-to-be`, `/rego-playground` and `/edit-attributes`)
 
 Built with [Svelte 5](https://svelte.dev) and SvelteKit. Plain JavaScript and plain CSS — no TypeScript, no CSS framework.
@@ -45,10 +46,12 @@ src/
       …one folder per component
 
   routes/                       THE SITE
+    +layout.svelte              the frame of every page; home and docs get the navigation
+    SiteNav.svelte              the one navigation of the site: the Habibi mark + a tree
     +page.svelte                home page
     ds/                         the docs page  →  /ds
       sections/                 the examples, one file per group
-      menu.js                   the list of every component and guide (docs menu, home page)
+      menu.js                   the list of everything: the navigation tree, component pages, home cards
       [component]/              one page per component  →  /ds/button, /ds/textinput, …
       content.js                every text the examples show, English and Arabic side by side
       examples.svelte.js        the "Arabic examples" switch (only the examples change, not the docs)
@@ -122,14 +125,15 @@ Open any component file to see all of its options — they are listed in the com
 1. Make a folder in `src/lib/components/`, with `Name.svelte` and `name.css`.
    Copying a small existing one (for example `badge/`) is the easiest start.
 2. Add one line to `src/lib/index.js`, and the CSS file to `src/lib/styles.css`.
-3. Add a `<Demo>` for it in `src/routes/ds/sections/`, and its name to the menu in `src/routes/ds/menu.js`
-   (it then gets its own page too, e.g. `/ds/button`).
+3. Add a `<Demo>` for it in `src/routes/ds/sections/`, and an item for it to `groups` in `src/routes/ds/menu.js`
+   (it then shows in the navigation and gets its own page, e.g. `/ds/button`).
    Put the texts the example shows into `src/routes/ds/content.js`, in English and Arabic.
 
 ## Add a prototype
 
 Make a folder in `src/routes/`, for example `src/routes/abac-to-be/+page.svelte` for the ABAC prototype.
-It is live at `/abac-to-be` on the site.
+It is live at `/abac-to-be` on the site. Add it to `prototypes` in `src/routes/ds/menu.js`
+so it shows in the navigation and as a card on the home page.
 Import components from `#lib`. If the prototype needs a component that does not exist yet,
 add it to the design system first, then use it.
 

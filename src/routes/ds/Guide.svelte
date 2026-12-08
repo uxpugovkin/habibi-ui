@@ -102,8 +102,8 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 24px;
-		/* When you jump here from a link, leave room for the sticky top bar. */
-		scroll-margin-top: 72px;
+		/* When you jump here from a link, leave a little room above. */
+		scroll-margin-top: 24px;
 	}
 	.rule__text {
 		position: relative; /* the number hangs off its side */

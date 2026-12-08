@@ -2,8 +2,9 @@
 	EXAMPLES LANGUAGE — docs pages only.
 
 	The docs are written in English, left to right. Only the EXAMPLES (the boxes
-	that show components) can switch to Arabic, right to left. The switch in the
-	top bar changes `examples.lang`; every example box reads it.
+	that show components) can switch to Arabic, right to left, by setting
+	`examples.lang`; every example box reads it. (The switch for it was in the docs top
+	bar; it is gone for now and comes back later, so the examples stay English.)
 
 	Use in a docs file:
 		import { examples, directionOf, pick } from '../examples.svelte.js';

@@ -1,7 +1,7 @@
 <!--
 	ONE COMPONENT PAGE  —  /ds/button, /ds/textinput, …
 	Shows a single <Demo> of the docs, on a page of its own.
-	(The top bar and the side menu around it come from ../+layout.svelte.)
+	(The navigation next to it is the site's own: ../../SiteNav.svelte.)
 
 	It uses the same section files as the long /ds page: it tells every <Demo> which one
 	is wanted (the "ds-only" context), and the others draw nothing. So an example is

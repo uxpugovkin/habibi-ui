@@ -1,12 +1,12 @@
 <!--
 	DESIGN SYSTEM DOCS  —  /ds
 	One long page that shows every token and component, live.
-	(The top bar and the side menu around it come from +layout.svelte.)
+	(The navigation next to it is the site's own: ../SiteNav.svelte.)
 
 	The examples live in ./sections — one file per group. Each component also has a page
 	of its own (/ds/button…, see [component]), made from the same section files.
 	To document a new component: add a <Demo> to the right section file,
-	and add its name to the `menu` list in menu.js.
+	and add an item for it to `groups` in menu.js.
 -->
 <script>
 	import Foundations from './sections/Foundations.svelte';
