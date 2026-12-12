@@ -97,10 +97,11 @@
 		justify-content: center;
 		width: 8px;
 	}
-	/* The list opens upwards: 4px above the bar (the bar is 4px taller than the button). */
+	/* The list opens upwards, 2px above the bar (the bar is 4px taller than the button),
+	   lined up with the right edge of the switch, as in Figma. */
 	.pick__list {
 		position: absolute;
-		bottom: calc(100% + 8px);
-		inset-inline-start: 0;
+		bottom: calc(100% + 6px);
+		right: 0;
 	}
 </style>

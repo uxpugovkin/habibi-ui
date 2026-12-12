@@ -43,8 +43,8 @@
 </script>
 
 <StateBar>
-	<StatePick label="Theme" options={themes} bind:value={proto.theme} />
-	<StatePick label="Direction" options={directions} bind:value={proto.rtl} />
-	<StatePick label="Data" options={dataStates} bind:value={proto.data} />
 	<StatePick label="Save" options={saves} bind:value={proto.save} />
+	<StatePick label="Data" options={dataStates} bind:value={proto.data} />
+	<StatePick label="Direction" options={directions} bind:value={proto.rtl} />
+	<StatePick label="Theme" options={themes} bind:value={proto.theme} />
 </StateBar>

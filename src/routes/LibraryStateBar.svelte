@@ -42,6 +42,6 @@
 </script>
 
 <StateBar>
-	<StatePick label="Theme" options={themes} bind:value={theme} />
 	<StatePick label="Direction" options={directions} bind:value={examples.lang} />
+	<StatePick label="Theme" options={themes} bind:value={theme} />
 </StateBar>
