@@ -3,9 +3,8 @@
 	Only the content column: the navigation comes from the site (../SiteNav.svelte,
 	placed by ../+layout.svelte), the same as on the home page.
 
-	For now there is no theme or right-to-left switch: the docs show the light theme
-	and the examples in English. (examples.svelte.js still knows Arabic; a switch for it
-	comes back later.)
+	Theme and direction are switched in the dark bar at the bottom (../LibraryStateBar.svelte).
+	Direction RTL also turns the examples into Arabic (see examples.svelte.js).
 -->
 <script>
 	let { children } = $props();

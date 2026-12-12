@@ -3,8 +3,8 @@
 
 	The docs are written in English, left to right. Only the EXAMPLES (the boxes
 	that show components) can switch to Arabic, right to left, by setting
-	`examples.lang`; every example box reads it. (The switch for it was in the docs top
-	bar; it is gone for now and comes back later, so the examples stay English.)
+	`examples.lang`; every example box reads it. The switch for it is "Direction" in the
+	dark bar at the bottom (../LibraryStateBar.svelte): RTL = Arabic.
 
 	Use in a docs file:
 		import { examples, directionOf, pick } from '../examples.svelte.js';

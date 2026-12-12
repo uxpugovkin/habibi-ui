@@ -10,41 +10,12 @@
 	cropped, at twice its size (744 × 656) as a lossless WebP. A new prototype needs one.
 	The cards have no hover or pressed look yet (they come later from Figma).
 
-	The dark bar at the bottom (StateBar) switches the theme and the direction of the page,
-	the same way it does in the prototypes.
+	The dark bar at the bottom is the site's (LibraryStateBar, placed by +layout.svelte).
 -->
 <script>
 	import { resolve } from '$app/paths';
 	import { prototypes } from './ds/menu.js';
 	import picture from './home-picture.png';
-	import StateBar from './StateBar.svelte';
-	import StatePick from './StatePick.svelte';
-
-	let theme = $state('light');
-	let rtl = $state(false);
-
-	const themes = [
-		{ value: 'light', label: 'Light' },
-		{ value: 'dark', label: 'Dark' },
-		{ value: 'olive', label: 'Olive Light' },
-		{ value: 'olive-night', label: 'Olive Dark' }
-	];
-	const directions = [
-		{ value: false, label: 'LTR' },
-		{ value: true, label: 'RTL' }
-	];
-
-	// Theme and direction go onto <html>, so the navigation follows too.
-	// When the person leaves the home page, the docs get their own look back.
-	$effect(() => {
-		const html = document.documentElement;
-		html.dataset.theme = theme;
-		html.dir = rtl ? 'rtl' : 'ltr';
-		return () => {
-			delete html.dataset.theme;
-			html.removeAttribute('dir');
-		};
-	});
 
 	// Every picture in ./home, by prototype id.
 	const pictures = Object.fromEntries(
@@ -81,11 +52,6 @@
 		{/each}
 	</div>
 </main>
-
-<StateBar>
-	<StatePick label="Theme" options={themes} bind:value={theme} />
-	<StatePick label="Direction" options={directions} bind:value={rtl} />
-</StateBar>
 
 <style>
 	.content {
