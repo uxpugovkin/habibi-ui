@@ -25,7 +25,7 @@
 		Drawer.svelte           the sliding panel itself
 		JsonText.svelte         JSON with its colours
 		Breadcrumbs.svelte      the "where am I" line above a title
-		StatePanel.svelte       the tiny panel that switches states, designs and themes
+		StatePanel.svelte       the switches in the dark bar at the bottom: states, designs and themes
 		prototype.svelte.js     what that panel switches (`proto`)
 		data.js                 the made-up users, attributes and JSON
 
@@ -128,7 +128,7 @@
 	/* The service fills the window: the side menu stays, the page next to it scrolls. */
 	.app {
 		display: flex;
-		height: 100vh;
+		height: calc(100vh - var(--state-bar-height)); /* room for the StateBar */
 	}
 	.page {
 		flex: 1;
@@ -152,7 +152,7 @@
 	/* Short messages: bottom centre, above everything. */
 	.toast {
 		position: fixed;
-		bottom: 16px;
+		bottom: calc(16px + var(--state-bar-height)); /* above the StateBar */
 		left: 50%;
 		z-index: 90;
 		transform: translateX(-50%);

@@ -15,7 +15,7 @@
 		Sidebar.svelte         the side menu of the service
 		Breadcrumbs.svelte     the "where am I" line above the title
 		DomainPicker.svelte    the list of domains (breadcrumbs, side menu)
-		StatePanel.svelte      the tiny panel that switches states, themes and direction
+		StatePanel.svelte      the switches in the dark bar at the bottom: states, themes and direction
 		prototype.svelte.js    what that panel switches (`proto`)
 		data.js                the made-up user, the attributes and their datatypes
 	Sidebar, Breadcrumbs, DomainPicker and the JSON pieces are copies from /abac-to-be.
@@ -66,7 +66,7 @@
 	/* The service fills the window: the side menu stays, the page next to it scrolls. */
 	.app {
 		display: flex;
-		height: 100vh;
+		height: calc(100vh - var(--state-bar-height)); /* room for the StateBar */
 	}
 	.page {
 		flex: 1;
@@ -91,7 +91,7 @@
 	/* Short messages: bottom centre, above everything. */
 	.toast {
 		position: fixed;
-		bottom: 16px;
+		bottom: calc(16px + var(--state-bar-height)); /* above the StateBar */
 		left: 50%;
 		z-index: 90;
 		transform: translateX(-50%);

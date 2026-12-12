@@ -83,7 +83,7 @@
 	.drawer {
 		position: fixed;
 		top: 0;
-		bottom: 0;
+		bottom: var(--state-bar-height); /* ends above the StateBar */
 		inset-inline-end: 0;
 		z-index: 41;
 		display: flex;

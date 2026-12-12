@@ -11,7 +11,7 @@
 		            one test), or — when the policy did not compile — its problems
 
 	Nothing is really run: every answer is made up (data.js), and the little
-	"Prototype states" panel picks which one you get. The file tabs and the file tree
+	state bar at the bottom picks which one you get. The file tabs and the file tree
 	lead nowhere: the editor always shows policy.rego.
 
 	Figma:  sbertech-habibi → page "rego-playground"
@@ -29,7 +29,7 @@
 		Panel.svelte          a white area with a header — the editor and every side panel
 		Code.svelte           code with numbered lines and colours
 		Message.svelte        a short grey text in the middle of an empty panel
-		StatePanel.svelte     the tiny panel that switches answers and themes
+		StatePanel.svelte     the switches in the dark bar at the bottom: answers and themes
 		prototype.svelte.js   what that panel switches (`proto`), and the short messages
 		data.js               the made-up files, policy, input, answers, tests and problems
 
@@ -218,7 +218,7 @@
 	/* The service fills the window; only the panels inside scroll. */
 	.app {
 		display: flex;
-		height: 100vh;
+		height: calc(100vh - var(--state-bar-height)); /* room for the StateBar */
 		overflow: hidden;
 	}
 	/* Figma overrides this splitter: only the three dots, no line (until it is hovered). */
@@ -273,7 +273,7 @@
 	/* Short messages: bottom centre, above everything. */
 	.toast {
 		position: fixed;
-		bottom: 16px;
+		bottom: calc(16px + var(--state-bar-height)); /* above the StateBar */
 		left: 50%;
 		z-index: 90;
 		transform: translateX(-50%);

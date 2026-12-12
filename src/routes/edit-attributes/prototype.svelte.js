@@ -1,5 +1,5 @@
 /*
-	PROTOTYPE STATE — what the little "Prototype states" panel switches.
+	PROTOTYPE STATE — what the StatePanel switches (the dark bar at the bottom).
 	Every screen of the edit-attributes prototype reads it, so one click changes them all.
 
 	Use:
