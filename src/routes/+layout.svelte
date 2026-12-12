@@ -21,6 +21,8 @@
 	// By route, not by address: the address has the site's base path in front, and while the
 	// pages are built into HTML the paths are relative. The route is the same everywhere.
 	let withNav = $derived(page.route.id === '/' || !!page.route.id?.startsWith('/ds'));
+	// Only the home page has the StateBar at the bottom (see +page.svelte).
+	let withStateBar = $derived(page.route.id === '/');
 </script>
 
 <svelte:head>
@@ -28,7 +30,7 @@
 </svelte:head>
 
 {#if withNav}
-	<div class="site">
+	<div class="site" class:site--state-bar={withStateBar}>
 		<SiteNav />
 		<div class="site__page">{@render children()}</div>
 	</div>
@@ -47,5 +49,9 @@
 		flex: 1;
 		min-width: 0;
 		min-height: 100vh;
+	}
+	/* The navigation stops above the StateBar instead of hiding under it. */
+	.site--state-bar :global(.site-nav) {
+		height: calc(100vh - var(--state-bar-height));
 	}
 </style>

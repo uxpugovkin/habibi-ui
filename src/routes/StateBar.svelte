@@ -1,11 +1,11 @@
 <!--
-	STATE BAR — the thin dark strip at the bottom of every prototype, for whoever reviews it.
+	STATE BAR — the thin dark strip at the bottom of every prototype and of the home page.
 	It is NOT part of the product and NOT part of the design system.
 	It holds StatePick switches: theme, direction, and what the "server" answers.
 
 	Figma:  habibi-library → page "overview" → "prototype-settings" → "ptototype-settings"
 
-	Use — once, at the end of the prototype page (via the prototype's StatePanel):
+	Use — once, at the end of the prototype page (via its StatePanel) or of the home page:
 		<StateBar>
 			<StatePick label="Theme" options={themes} bind:value={proto.theme} />
 			<StatePick label="Direction" options={directions} bind:value={proto.rtl} />
@@ -18,8 +18,9 @@
 	let { children } = $props();
 </script>
 
-<!-- Always dark, whatever theme the prototype shows, so it never looks like part of the screen. -->
-<aside class="bar" data-theme="dark" aria-label="Prototype states">
+<!-- Always Olive Dark (as in Figma), whatever theme the page shows,
+     so it never looks like part of the screen. -->
+<aside class="bar" data-theme="olive-night" aria-label="Prototype states">
 	{@render children()}
 </aside>
 
