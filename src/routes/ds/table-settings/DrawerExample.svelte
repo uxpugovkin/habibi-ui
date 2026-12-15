@@ -10,11 +10,13 @@
 	What the buttons do:
 		Save             the table takes the changes, the panel closes
 		Cancel, ×        the changes are dropped, the panel closes
-		Revert changes   the panel goes back to the starting columns (nothing is saved yet)
+		Revert changes   the panel goes back to the starting columns and sort (nothing is saved yet)
+	Pin and sort in the list are part of the changes: the table takes them on "Save".
+	A click on a table header sorts the table straight away (that is not a setting).
 	The settings button in the table toolbar opens the panel again.
 -->
 <script>
-	import { Button, MultiSelect, Splitter } from '#lib';
+	import { Button, Splitter } from '#lib';
 	import TableExample from '../tables/TableExample.svelte';
 	import ColumnList from './ColumnList.svelte';
 	import { startingColumns, copyColumns } from './columns.js';
@@ -23,36 +25,37 @@
 
 	const t = pick(content.tableSettings); // the example texts, in the current language
 
-	const STARTING_PINNED = ['fullName', 'department'];
-
-	let columns = $state(startingColumns(STARTING_PINNED)); // what the table shows (saved)
+	// What the table shows (saved). The table's starting sort: score, ↓.
+	let columns = $state(startingColumns());
+	let sortKey = $state('score');
+	let sortDirection = $state('desc');
 	let open = $state(true);
 
-	// What the panel shows until "Save": a copy of the columns, and the pinned ones apart
-	// (the "Pinned columns" box works with a list of keys).
-	let draft = $state(startingColumns(STARTING_PINNED));
-	let pinnedKeys = $state([...STARTING_PINNED]);
+	// What the panel shows until "Save": a copy of all three.
+	let draft = $state(startingColumns());
+	let draftSortKey = $state('score');
+	let draftSortDirection = $state('desc');
 
 	let width = $state(612); // the panel; its edge can be dragged
 
-	function keysOfPinned(list) {
-		return list.filter((column) => column.pinned).map((column) => column.key);
-	}
-
 	function openPanel() {
 		draft = copyColumns(columns);
-		pinnedKeys = keysOfPinned(columns);
+		draftSortKey = sortKey;
+		draftSortDirection = sortDirection;
 		open = true;
 	}
 
 	function save() {
-		columns = draft.map((column) => ({ ...column, pinned: pinnedKeys.includes(column.key) }));
+		columns = draft;
+		sortKey = draftSortKey;
+		sortDirection = draftSortDirection;
 		open = false;
 	}
 
 	function revert() {
-		draft = startingColumns(STARTING_PINNED);
-		pinnedKeys = [...STARTING_PINNED];
+		draft = startingColumns();
+		draftSortKey = 'score';
+		draftSortDirection = 'desc';
 	}
 
 	// The panel is AFTER the splitter, so it grows when the line moves backwards.
@@ -64,7 +67,7 @@
 <svelte:window onkeydown={(event) => event.key === 'Escape' && (open = false)} />
 
 <div class="stage">
-	<TableExample wide layout={columns} viewport={528}>
+	<TableExample wide layout={columns} bind:sortKey bind:sortDirection viewport={528}>
 		{#snippet toolbarEnd()}
 			<Button icon="download" label={t.download} />
 			<Button
@@ -97,17 +100,12 @@
 					/>
 				</header>
 
-				<MultiSelect
-					big
-					label={t.pinnedColumns}
-					hint={t.maxPinned}
-					max={3}
-					options={draft.map((column) => ({ value: column.key, label: column.label }))}
-					bind:value={pinnedKeys}
-				/>
-
 				<div class="drawer__list">
-					<ColumnList bind:columns={draft} />
+					<ColumnList
+						bind:columns={draft}
+						bind:sortKey={draftSortKey}
+						bind:sortDirection={draftSortDirection}
+					/>
 				</div>
 
 				<footer class="drawer__buttons">
@@ -146,7 +144,7 @@
 		z-index: 20;
 		display: flex;
 		max-width: 100%;
-		background: var(--uncolorful-grey-background);
+		background: var(--uncolorful-grey-surface); /* white, as in Figma: a hovered row shows grey on it */
 	}
 	.drawer__body {
 		flex: 1;

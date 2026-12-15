@@ -8,7 +8,8 @@
 		<PopoverExample />
 
 	The settings button opens and closes the card; a click elsewhere, or Esc, closes it.
-	"Revert changes" puts the starting columns back.
+	Pin and sort in the list work on the table at once; so does a click on a table header.
+	"Revert changes" puts the starting columns and sort back.
 -->
 <script>
 	import { Button } from '#lib';
@@ -21,7 +22,16 @@
 	const t = pick(content.tableSettings); // the example texts, in the current language
 
 	let columns = $state(startingColumns()); // what the table shows — changed straight from the card
+	// The sort, shared by the list and the table (the table's starting sort: score, ↓).
+	let sortKey = $state('score');
+	let sortDirection = $state('desc');
 	let open = $state(true);
+
+	function revert() {
+		columns = startingColumns();
+		sortKey = 'score';
+		sortDirection = 'desc';
+	}
 
 	function toggle(event) {
 		event.stopPropagation(); // the window handler below must not close what was just opened
@@ -35,7 +45,7 @@
 />
 
 <div class="stage">
-	<TableExample wide layout={columns} viewport={528}>
+	<TableExample wide layout={columns} bind:sortKey bind:sortDirection viewport={528}>
 		{#snippet toolbarEnd()}
 			<Button icon="download" label={t.download} />
 			<Button
@@ -57,9 +67,9 @@
 			aria-label={t.title}
 			onclick={(event) => event.stopPropagation()}
 		>
-			<ColumnList bind:columns tight />
+			<ColumnList bind:columns bind:sortKey bind:sortDirection tight />
 			<div class="popover__revert">
-				<Button size="m" onclick={() => (columns = startingColumns())}>{t.revert}</Button>
+				<Button size="m" onclick={revert}>{t.revert}</Button>
 			</div>
 		</div>
 	{/if}

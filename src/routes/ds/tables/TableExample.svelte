@@ -35,6 +35,9 @@
 		layout            the columns as the table settings left them: a list of
 		                  { key, visible, pinned }, in order (see ../table-settings/columns.js).
 		                  Hidden ones are left out; pinned ones move to the start
+		sortKey           the column the rows are sorted by.  Default "score". bind:sortKey to share
+		                  it with the table settings
+		sortDirection     "desc" | "asc".  Default "desc". bind:sortDirection, the same
 		longTexts         true = the "wrap and cut" example: long header, long name, long department
 		selectable        true = checkbox column
 		picked            which rows are ticked at the start: a list of ids, e.g. [2, 3, 5],
@@ -76,6 +79,8 @@
 		narrow = false,
 		pinned = false,
 		layout = null,
+		sortKey = $bindable('score'),
+		sortDirection = $bindable('desc'),
 		longTexts = false,
 		selectable = false,
 		picked = [],
@@ -154,8 +159,6 @@
 	let query = $state('');
 	// svelte-ignore state_referenced_locally
 	let filtersOn = $state([...filters]); // ids of the filters that are on
-	let sortKey = $state('score');
-	let sortDirection = $state('desc');
 	let page = $state(0);
 	// ids of the ticked rows
 	// svelte-ignore state_referenced_locally

@@ -95,7 +95,7 @@
 <Demo
 	title="DragRow"
 	figma="drag-and-drop"
-	about="Drag a row by its grip to reorder; show or hide it with the switch. Here at least 2 must stay visible."
+	about="Drag a row by its grip to reorder; show or hide it with the switch. Point at a row: pin and sort show. One pin, one sort. Here at least 2 must stay visible."
 >
 	<div class="drag-rows">
 		<ColumnList bind:columns={dragColumns} />

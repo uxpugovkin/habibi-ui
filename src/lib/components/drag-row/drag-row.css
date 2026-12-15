@@ -2,7 +2,7 @@
    DRAG ROW — see DragRow.svelte for how to use it.
    Figma: habibi-library → page "drag-and-drop" → "drag-row"
 
-   [ grip ][ label ……………………… ][ switch ]
+   [ grip ][ name ↓ ]……………………[ pin ][ switch ]
    A white row, 36px tall: 6px above and below, 8px at the sides, 4px between the parts.
    Square corners: rows run edge to edge in their card or drawer.
    On right-to-left pages the order flips by itself.
@@ -16,6 +16,12 @@
 	padding: 6px 8px;
 	background: var(--uncolorful-grey-surface);
 	color: var(--uncolorful-grey-primary);
+}
+/* Pointer over the row, or keyboard focus in it (a mouse click alone does not count,
+   so the row turns white again as soon as the pointer leaves). */
+.hb-drag-row:hover,
+.hb-drag-row:has(:focus-visible) {
+	background: var(--uncolorful-grey-background);
 }
 /* The row being dragged: lighter, so the place it will land is easy to see. */
 .hb-drag-row--dragging {
@@ -31,11 +37,63 @@
 	color: var(--uncolorful-grey-tertiary);
 	cursor: grab;
 }
-.hb-drag-row__label {
-	flex: 1;
+
+/* The name and its sort arrow, 2px apart. */
+.hb-drag-row__name {
+	display: flex;
+	align-items: center;
+	gap: 2px;
 	min-width: 0;
+}
+.hb-drag-row__label {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	font: var(--text-body-c);
+}
+
+/* Pin and switch at the far side, 8px apart. */
+.hb-drag-row__end {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* ---------- The sort arrow and the pin ---------- */
+
+.hb-drag-row__control {
+	flex: none;
+	display: flex;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-s);
+	background: transparent;
+	color: var(--uncolorful-grey-tertiary);
+	cursor: pointer;
+	opacity: 0; /* hidden until the row is hovered; still reachable by keyboard */
+}
+.hb-drag-row:hover .hb-drag-row__control,
+.hb-drag-row:has(:focus-visible) .hb-drag-row__control,
+.hb-drag-row__control--on {
+	opacity: 1;
+}
+.hb-drag-row__control--on {
+	color: var(--boring-blue-50);
+}
+.hb-drag-row__control:focus-visible {
+	outline: 2px solid var(--boring-blue-50);
+}
+
+/* The pin shows "pin" — except the pinned one under the pointer, which offers "unpin"
+   (not right after the click that pinned it: --fresh, until the pointer leaves). */
+.hb-drag-row__pin .hb-drag-row__pin-off {
+	display: none;
+}
+.hb-drag-row__control--on:not(.hb-drag-row__pin--fresh):hover .hb-drag-row__pin-on {
+	display: none;
+}
+.hb-drag-row__control--on:not(.hb-drag-row__pin--fresh):hover .hb-drag-row__pin-off {
+	display: inline-block;
 }

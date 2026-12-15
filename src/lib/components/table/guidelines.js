@@ -266,24 +266,6 @@ export const tableSettingsGuidelines = [
 				title: 'Option A — Drawer',
 				text: [
 					'Recommended for tables with more than 8 columns.',
-					'Up to 3 columns can be pinned.',
-					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.'
-				],
-				code: 'Pinned columns: <MultiSelect big max={3}>. Each column: <DragRow bind:visible hideDisabled={…}>. Changes reach the table on "Save".'
-			},
-			{
-				id: '1.2',
-				title: 'Option B — Popover',
-				text: [
-					'Recommended for tables with fewer than 8 columns where data can be refreshed instantly.',
-					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.'
-				],
-				code: 'Each column: <DragRow bind:visible hideDisabled={…}>. Every change reaches the table at once.'
-			},
-			{
-				id: '1.3',
-				title: 'Option C — Pin and sort from the list (trial)',
-				text: [
 					'One pin. One sort. Never more.',
 					'New pin: old pin drops.',
 					'New sort: old sort drops. Same column again: direction reverses.',
@@ -291,9 +273,29 @@ export const tableSettingsGuidelines = [
 					'Mouse out: row goes white, controls hide.',
 					'Active pin and active arrow stay on, in accent colour.',
 					'Pointer on the active pin: unpin icon shows. Click to unpin.',
-					'Pinned column goes first in the table and holds when the table scrolls sideways.'
+					'Pinned column goes first in the table and holds when the table scrolls sideways.',
+					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.',
+					'Changes reach the table on "Save".'
 				],
-				code: 'Prototype /pin-sort. Not in the library yet.'
+				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin and one sort, and applies them on "Save".'
+			},
+			{
+				id: '1.2',
+				title: 'Option B — Popover',
+				text: [
+					'Recommended for tables with fewer than 8 columns where data can be refreshed instantly.',
+					'One pin. One sort. Never more.',
+					'New pin: old pin drops.',
+					'New sort: old sort drops. Same column again: direction reverses.',
+					'Mouse over a row: pin and arrow show, grey.',
+					'Mouse out: row goes white, controls hide.',
+					'Active pin and active arrow stay on, in accent colour.',
+					'Pointer on the active pin: unpin icon shows. Click to unpin.',
+					'Pinned column goes first in the table and holds when the table scrolls sideways.',
+					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.',
+					'Every change reaches the table at once.'
+				],
+				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin and one sort, and applies them at once.'
 			}
 		]
 	}

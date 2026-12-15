@@ -441,9 +441,10 @@ export const content = {
 	// The table settings guide (drawer, popover) and the DragRow demo
 	tableSettings: {
 		title: { en: 'Table settings', ar: 'إعدادات الجدول' },
-		pinnedColumns: { en: 'Pinned columns', ar: 'الأعمدة المثبتة' },
-		maxPinned: { en: 'Max 3 columns', ar: '3 أعمدة كحد أقصى' },
 		show: { en: 'Show', ar: 'إظهار' },
+		sortBy: { en: 'Sort by', ar: 'الترتيب حسب' },
+		pin: { en: 'Pin', ar: 'تثبيت' },
+		unpin: { en: 'Unpin', ar: 'إلغاء التثبيت' },
 		save: { en: 'Save', ar: 'حفظ' },
 		cancel: { en: 'Cancel', ar: 'إلغاء' },
 		revert: { en: 'Revert changes', ar: 'التراجع عن التغييرات' },
