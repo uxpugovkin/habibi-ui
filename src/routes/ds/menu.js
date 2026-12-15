@@ -94,8 +94,7 @@ export const prototypes = [
 		card: 'abac-edit-attributes',
 		path: '/edit-attributes'
 	},
-	{ id: 'rego-playground', label: 'Rego-playground', card: 'rego-v1', path: '/rego-playground' },
-	{ id: 'pin-sort', label: 'Pin / Unpin + Sort', card: 'pin-sort', path: '/pin-sort' }
+	{ id: 'rego-playground', label: 'Rego-playground', card: 'rego-v1', path: '/rego-playground' }
 ];
 
 /** Every component, as { label, title, slug }. */

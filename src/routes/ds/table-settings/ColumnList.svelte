@@ -9,6 +9,7 @@
 	Props:
 		columns      the columns: { key, label, visible }, in order. Use bind:columns —
 		             dragging and the show / hide switches change it
+		tight        true = the rows touch, no gap between them (the popover).  Default false
 		minVisible   how many columns must stay visible. Once only that many are left,
 		             their switch is locked on.  Default 2
 
@@ -22,7 +23,7 @@
 	import { content } from '../content.js';
 	import { pick } from '../examples.svelte.js';
 
-	let { columns = $bindable([]), minVisible = 2 } = $props();
+	let { columns = $bindable([]), minVisible = 2, tight = false } = $props();
 
 	const t = pick(content.tableSettings); // the example texts, in the current language
 
@@ -59,7 +60,7 @@
 	}
 </script>
 
-<div class="list">
+<div class="list" class:list--tight={tight}>
 	{#each columns as column (column.key)}
 		<!-- The wrapper is there for the animation: Svelte animates elements, not components. -->
 		<div animate:flip={{ duration: MOVE_MS, easing: cubicOut }}>
@@ -84,5 +85,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
+	}
+	/* In the popover the rows touch (Figma). */
+	.list--tight {
+		gap: 0;
 	}
 </style>

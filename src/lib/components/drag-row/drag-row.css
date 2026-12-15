@@ -3,7 +3,8 @@
    Figma: habibi-library → page "drag-and-drop" → "drag-row"
 
    [ grip ][ label ……………………… ][ switch ]
-   A white row, 40px tall, 6px of room inside, 4px between the parts.
+   A white row, 36px tall: 6px above and below, 8px at the sides, 4px between the parts.
+   Square corners: rows run edge to edge in their card or drawer.
    On right-to-left pages the order flips by itself.
    ========================================================================== */
 
@@ -11,9 +12,8 @@
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	height: 40px;
-	padding: 6px;
-	border-radius: var(--radius-m);
+	height: 36px;
+	padding: 6px 8px;
 	background: var(--uncolorful-grey-surface);
 	color: var(--uncolorful-grey-primary);
 }
@@ -22,9 +22,12 @@
 	opacity: 0.4;
 }
 
+/* Figma puts the 24px grip into a 20px slot. */
 .hb-drag-row__grip {
 	flex: none;
 	display: flex;
+	justify-content: center;
+	width: 20px;
 	color: var(--uncolorful-grey-tertiary);
 	cursor: grab;
 }

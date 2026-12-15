@@ -57,8 +57,10 @@
 			aria-label={t.title}
 			onclick={(event) => event.stopPropagation()}
 		>
-			<ColumnList bind:columns />
-			<Button size="m" onclick={() => (columns = startingColumns())}>{t.revert}</Button>
+			<ColumnList bind:columns tight />
+			<div class="popover__revert">
+				<Button size="m" onclick={() => (columns = startingColumns())}>{t.revert}</Button>
+			</div>
 		</div>
 	{/if}
 </div>
@@ -70,7 +72,9 @@
 	/* Right under the settings button, lined up with its end: the scrolling window keeps a
 	   16px strip above the toolbar, then the 28px toolbar, then 4px of air = 48px. It sits
 	   above everything the table keeps on top while it scrolls (that goes up to 10).
-	   No cast shadow: a 1px line sets the card apart from the table. */
+	   No cast shadow: a 1px line sets the card apart from the table.
+	   Sizes from Figma: 12px above and below, none at the sides — the rows run edge to edge;
+	   the button keeps 8px at its sides. */
 	.popover {
 		position: absolute;
 		top: 48px;
@@ -80,9 +84,16 @@
 		flex-direction: column;
 		gap: 8px;
 		width: 320px;
-		padding: 12px;
+		padding: 12px 0;
 		border: 1px solid var(--uncolorful-grey-border);
 		border-radius: var(--radius-l);
-		background: var(--uncolorful-grey-background);
+		background: var(--uncolorful-grey-surface);
+	}
+	.popover__revert {
+		display: flex;
+		padding: 0 8px;
+	}
+	.popover__revert :global(.hb-btn) {
+		flex: 1;
 	}
 </style>
