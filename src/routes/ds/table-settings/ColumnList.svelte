@@ -7,8 +7,9 @@
 		<ColumnList bind:columns bind:sortKey bind:sortDirection />
 
 	Props:
-		columns        the columns: { key, label, visible, pinned }, in order. Use bind:columns —
-		               dragging, the switches and the pins change it
+		columns        the columns: { key, label, sortable, visible, pinned }, in order.
+		               Use bind:columns — dragging, the switches and the pins change it.
+		               A column that is not `sortable` gets no sort arrow
 		sortKey        the column the table is sorted by. Use bind:sortKey.  Default "score"
 		sortDirection  "desc" (↓) | "asc" (↑), as in <Table>. Use bind:sortDirection
 		tight        true = the rows touch, no gap between them (the popover).  Default false
@@ -96,7 +97,7 @@
 				pinned={column.pinned}
 				sort={column.key === sortKey ? sortDirection : ''}
 				onpin={() => pin(column.key)}
-				onsort={() => sortBy(column.key)}
+				onsort={column.sortable ? () => sortBy(column.key) : undefined}
 				showLabel={t.show}
 				sortLabel={t.sortBy}
 				pinLabel={t.pin}

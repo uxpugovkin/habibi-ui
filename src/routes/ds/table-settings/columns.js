@@ -1,6 +1,7 @@
 /*
 	The columns of the example table, as the table settings see them. Guide only.
-	Each one: { key, label, visible, pinned }, in the order the table shows them.
+	Each one: { key, label, sortable, visible, pinned }, in the order the table shows them.
+	`sortable` comes from the table's columns: the list shows a sort arrow only for those.
 	(The same "Employees" columns as the table guidelines, see ../tables/columns.js.)
 */
 
@@ -11,6 +12,7 @@ export function startingColumns(pinned = []) {
 	return columnsWith(columnWidths.wide).map((column) => ({
 		key: column.key,
 		label: column.label,
+		sortable: !!column.sortable,
 		visible: true,
 		pinned: pinned.includes(column.key)
 	}));
