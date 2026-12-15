@@ -2,8 +2,8 @@
    DRAG ROW — see DragRow.svelte for how to use it.
    Figma: habibi-library → page "drag-and-drop" → "drag-row"
 
-   [ grip ][ label ……………………… ][ show | hide ]
-   A white row, 6px of room inside, 4px between the parts.
+   [ grip ][ label ……………………… ][ switch ]
+   A white row, 40px tall, 6px of room inside, 4px between the parts.
    On right-to-left pages the order flips by itself.
    ========================================================================== */
 
@@ -11,6 +11,7 @@
 	display: flex;
 	align-items: center;
 	gap: 4px;
+	height: 40px;
 	padding: 6px;
 	border-radius: var(--radius-m);
 	background: var(--uncolorful-grey-surface);

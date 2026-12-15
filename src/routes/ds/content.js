@@ -444,7 +444,6 @@ export const content = {
 		pinnedColumns: { en: 'Pinned columns', ar: 'الأعمدة المثبتة' },
 		maxPinned: { en: 'Max 3 columns', ar: '3 أعمدة كحد أقصى' },
 		show: { en: 'Show', ar: 'إظهار' },
-		hide: { en: 'Hide', ar: 'إخفاء' },
 		save: { en: 'Save', ar: 'حفظ' },
 		cancel: { en: 'Cancel', ar: 'إلغاء' },
 		revert: { en: 'Revert changes', ar: 'التراجع عن التغييرات' },

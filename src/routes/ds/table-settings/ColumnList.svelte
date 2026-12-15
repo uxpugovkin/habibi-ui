@@ -10,7 +10,7 @@
 		columns      the columns: { key, label, visible }, in order. Use bind:columns —
 		             dragging and the show / hide switches change it
 		minVisible   how many columns must stay visible. Once only that many are left,
-		             their "hide" segment is disabled.  Default 2
+		             their switch is locked on.  Default 2
 
 	How to reorder: drag a row by its grip. The other rows make room while you drag,
 	sliding into their new place in a quick 120ms (Svelte's flip animation).
@@ -68,7 +68,6 @@
 				bind:visible={column.visible}
 				hideDisabled={visibleCount <= minVisible}
 				showLabel={t.show}
-				hideLabel={t.hide}
 				draggable="true"
 				dragging={draggedKey === column.key}
 				ondragstart={(event) => startDrag(event, column.key)}
