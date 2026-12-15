@@ -1,6 +1,7 @@
 <!--
 	PIN / UNPIN + SORT — a prototype of the column list in table settings, where a column
 	is pinned and the table is sorted right from the list, with one click.
+	The table next to the list follows it at once: order, shown columns, pin and sort.
 
 	Figma:  habibi-library → "Table settings" → "Pin / Unpin + Sort"
 	        https://www.figma.com/design/8FWSbY8d6RouJYeI2acNsl/habibi-library?node-id=40008328-28492
@@ -12,6 +13,8 @@
 		- click the arrow: the table is sorted by that column, ↓ first, then ↑, then off.
 		  Only ONE column sorts — the sort before is switched off
 		- drag a row by its grip to change the order; switch a column off to hide it
+		- the table: the pinned column moves to the front and stays when the table scrolls
+		  sideways. Its headers sort too, the same way as the arrows in the list
 		- "Revert changes": everything back to how it was when the page opened
 
 	Files:
@@ -27,23 +30,25 @@
 <script>
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
-	import { Button } from '#lib';
+	import { Button, Table } from '#lib';
+	import { getEmployees, formatScore } from '../ds/employees.js';
 	import PinSortRow from './PinSortRow.svelte';
 	import StatePanel from './StatePanel.svelte';
 	import { proto } from './prototype.svelte.js';
 
 	// How the list looks when the page opens, and after "Revert changes".
 	const start = {
+		// `key` is the field of a table row; `width` is the table column's width in px
 		columns: [
-			{ key: 'employee', label: 'Employee', visible: true },
-			{ key: 'status', label: 'Status', visible: true },
-			{ key: 'skills', label: 'Skills', visible: true },
-			{ key: 'department', label: 'Department', visible: true },
-			{ key: 'office', label: 'Office', visible: true },
-			{ key: 'score', label: 'Score', visible: true }
+			{ key: 'fullName', label: 'Employee', width: 220, visible: true },
+			{ key: 'status', label: 'Status', width: 130, visible: true },
+			{ key: 'skills', label: 'Skills', width: 200, visible: true },
+			{ key: 'department', label: 'Department', width: 170, visible: true },
+			{ key: 'office', label: 'Office', width: 150, visible: true },
+			{ key: 'score', label: 'Score', width: 200, align: 'end', visible: true }
 		],
-		pinnedKey: 'employee', // '' = nothing pinned
-		sortKey: 'employee', // '' = not sorted
+		pinnedKey: 'fullName', // '' = nothing pinned
+		sortKey: 'fullName', // '' = not sorted
 		sortDirection: 'down' // 'down' | 'up'
 	};
 
@@ -68,6 +73,37 @@
 			sortKey = '';
 		}
 	}
+
+	/* ---------- The table: built from the list above ---------- */
+
+	const employees = getEmployees(); // made-up people, the same as in the docs
+
+	// Shown columns in the list's order; the pinned one goes to the front.
+	let tableColumns = $derived(
+		columns
+			.filter((column) => column.visible)
+			.map((column) => ({ ...column, sortable: true, pinned: column.key === pinnedKey }))
+			.sort((a, b) => b.pinned - a.pinned)
+	);
+	// Every column has a width (a pinned column needs one), so the table is as wide as
+	// all of them together, and scrolls sideways when the window is narrower.
+	let tableWidth = $derived(tableColumns.reduce((sum, column) => sum + column.width, 0));
+
+	// The text a cell shows, also used for sorting.
+	function textOf(row, key) {
+		if (key === 'skills') return row.skills.join(', ');
+		if (key === 'score') return formatScore(row.score);
+		return row[key];
+	}
+
+	// ↓ = big to small (Z → A), ↑ = small to big (A → Z): the same as the Table's arrows.
+	let rows = $derived.by(() => {
+		if (!sortKey) return employees;
+		const sorted = [...employees].sort((a, b) =>
+			sortKey === 'score' ? a.score - b.score : textOf(a, sortKey).localeCompare(textOf(b, sortKey))
+		);
+		return sortDirection === 'down' ? sorted.reverse() : sorted;
+	});
 
 	function revert() {
 		columns = structuredClone(start.columns);
@@ -122,6 +158,19 @@
 </svelte:head>
 
 <main class="page">
+	<div class="table">
+		<Table
+			columns={tableColumns}
+			{rows}
+			minWidth={tableWidth}
+			{sortKey}
+			sortDirection={sortDirection === 'down' ? 'desc' : 'asc'}
+			onsort={sortBy}
+		>
+			{#snippet cell(row, column)}{textOf(row, column.key)}{/snippet}
+		</Table>
+	</div>
+
 	<section class="card" aria-label="Columns">
 		<div class="list">
 			{#each columns as column (column.key)}
@@ -153,21 +202,32 @@
 <StatePanel />
 
 <style>
+	/* The table takes the room that is left; the list sits next to it, at the end. */
 	.page {
 		display: flex;
-		align-items: center;
-		justify-content: center;
+		align-items: flex-start;
+		gap: 24px;
 		height: calc(100vh - var(--state-bar-height)); /* room for the StateBar */
 		padding: 24px;
 		background: var(--uncolorful-grey-background);
+	}
+	.table {
+		flex: 1;
+		min-width: 0;
+		max-height: 100%;
+		display: flex;
+		flex-direction: column;
+		border-radius: var(--radius-l);
+		background: var(--uncolorful-grey-surface);
+		overflow: hidden;
 	}
 	/* Sizes from Figma: 12px above and below, 4px at the sides, 8px between list and button. */
 	.card {
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+		flex: none;
 		width: 400px;
-		max-width: 100%;
 		padding: 12px 4px;
 		border-radius: var(--radius-l);
 		background: var(--uncolorful-grey-surface);

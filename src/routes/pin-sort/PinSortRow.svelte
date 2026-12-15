@@ -7,7 +7,9 @@
 		[ grip ][ name ↓ ]……………………[ pin ][ switch ]
 
 	How the two controls show:
-		- on a row the pointer is over (or the keyboard is in): grey, as a hint
+		- on a row the pointer is over (or the keyboard is in): grey, as a hint.
+		  When the pointer leaves, the row is white again and the hints are gone
+		  (a click does not keep them: only keyboard focus does)
 		- on the sorted / pinned column: accent colour, always
 		- the pointer on the pin of the pinned column: "unpin" icon — but not
 		  right after the click that pinned it, only once the pointer comes back
@@ -105,7 +107,7 @@
 		color: var(--uncolorful-grey-primary);
 	}
 	.row:hover,
-	.row:focus-within {
+	.row:has(:focus-visible) {
 		background: var(--uncolorful-grey-background);
 	}
 	.row--dragging {
@@ -157,7 +159,7 @@
 		opacity: 0; /* hidden until the row is hovered; still reachable by keyboard */
 	}
 	.row:hover .control,
-	.row:focus-within .control,
+	.row:has(:focus-visible) .control,
 	.control--on {
 		opacity: 1;
 	}
