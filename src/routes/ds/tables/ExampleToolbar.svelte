@@ -1,7 +1,7 @@
 <!--
 	EXAMPLE TOOLBAR — guide only.
 	The toolbar of the "Employees" example table: a <TableToolbar> filled with the
-	"all filters" button, the search, the filter tags and two buttons at the end.
+	search, the "all filters" button, the filter tags and two buttons at the end.
 
 	It changes `query` and `filtersOn`; the example that uses it filters its rows with them.
 	All its words come from ../content.js.
@@ -74,6 +74,17 @@
 <svelte:window onclick={() => (menuOpen = false)} />
 
 <TableToolbar {title}>
+	<!-- Search is always the first thing in a table toolbar, "all filters" the second. -->
+	{#if searchPinned}
+		<!-- Guide-only trick: the open search box, drawn as if the cursor were in it.
+		     (A real SearchChip closes when you click elsewhere.) It does search. -->
+		<span class="hb-search-chip search-pinned">
+			<TextInput icon="search" {placeholder} bind:value={query} aria-label={placeholder} />
+		</span>
+	{:else}
+		<SearchChip bind:value={query} {placeholder} clearLabel={t.clearSearch} />
+	{/if}
+
 	<!-- "All filters": opens a list where filter tags can be switched on and off. -->
 	<span class="tune">
 		<Button
@@ -97,16 +108,6 @@
 			</div>
 		{/if}
 	</span>
-
-	{#if searchPinned}
-		<!-- Guide-only trick: the open search box, drawn as if the cursor were in it.
-		     (A real SearchChip closes when you click elsewhere.) It does search. -->
-		<span class="hb-search-chip search-pinned">
-			<TextInput icon="search" {placeholder} bind:value={query} aria-label={placeholder} />
-		</span>
-	{:else}
-		<SearchChip bind:value={query} {placeholder} clearLabel={t.clearSearch} />
-	{/if}
 
 	<!-- Filter tags. In these examples a click simply switches on a ready-made value. -->
 	{#each chips as id}

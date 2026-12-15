@@ -219,6 +219,9 @@
 		<Table {columns} {rows} {minWidth} actions={deleteButton} actionsWidth={40}>
 			{#snippet toolbar()}
 				<TableToolbar>
+					<!-- Search is always first in a table toolbar, "all filters" second. -->
+					<SearchChip bind:value={query} placeholder="Search in {table.title.toLowerCase()}" />
+
 					<!-- "All filters" (only when there are more columns than tags): switch tags on and off. -->
 					{#if manyColumns}
 						<span class="anchor">
@@ -241,8 +244,6 @@
 							{/if}
 						</span>
 					{/if}
-
-					<SearchChip bind:value={query} placeholder="Search in {table.title.toLowerCase()}" />
 
 					{#each tags.map(columnOf) as column (column.id)}
 						<span class="anchor">

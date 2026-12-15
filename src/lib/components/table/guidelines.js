@@ -142,6 +142,14 @@ export const tableGuidelines = [
 					'At the designer’s discretion, a side panel (drawer) may be opened instead.'
 				],
 				code: 'A <Button icon="tune"> that opens a <Menu> of <Checkbox> rows.'
+			},
+			{
+				id: '3.6',
+				title: 'Order in the toolbar',
+				text: [
+					'The search tag is always the first in a table toolbar. The additional filters button is the second. The filter tags follow.'
+				],
+				code: '<SearchChip />, then <Button icon="tune">, then the <FilterChip>s.'
 			}
 		]
 	},
@@ -259,7 +267,7 @@ export const tableSettingsGuidelines = [
 				text: [
 					'Recommended for tables with more than 8 columns.',
 					'Up to 3 columns can be pinned.',
-					'At least 2 columns must stay visible: once only 2 are left, their hide segment is disabled.'
+					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.'
 				],
 				code: 'Pinned columns: <MultiSelect big max={3}>. Each column: <DragRow bind:visible hideDisabled={…}>. Changes reach the table on "Save".'
 			},
@@ -268,7 +276,7 @@ export const tableSettingsGuidelines = [
 				title: 'Option B — Popover',
 				text: [
 					'Recommended for tables with fewer than 8 columns where data can be refreshed instantly.',
-					'At least 2 columns must stay visible: once only 2 are left, their hide segment is disabled.'
+					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.'
 				],
 				code: 'Each column: <DragRow bind:visible hideDisabled={…}>. Every change reaches the table at once.'
 			}

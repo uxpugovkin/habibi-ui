@@ -2,6 +2,8 @@
 	TABLE TOOLBAR
 	What sits above a table: an optional title, then one line with search and
 	filters at the start and up to 3 buttons at the end (guidelines 1.1, 3 and 4).
+	The order at the start is fixed (guideline 3.6): the search first, the "all filters"
+	button second, then the filter tags.
 
 	Figma:  habibi-library → page "Tables Guide" (Tool-Bar)
 
@@ -10,6 +12,7 @@
 			{#snippet toolbar()}
 				<TableToolbar title="Employees">
 					<SearchChip bind:value={query} />
+					<Button icon="tune" label="Filters" onclick={…} />
 					<FilterChip name="Status" value={status} onclick={…} onclear={…} />
 
 					{#snippet end()}

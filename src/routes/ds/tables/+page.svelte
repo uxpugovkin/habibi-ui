@@ -33,6 +33,7 @@
 		3.3: searchAll,
 		3.4: searchOne,
 		3.5: moreFilters,
+		3.6: filterTags,
 		4.1: buttonInHeader,
 		4.2: buttonInToolbar,
 		4.3: iconButton,
