@@ -366,7 +366,15 @@ export const content = {
 			skills: { en: 'Skills', ar: 'المهارات' },
 			department: { en: 'Department', ar: 'القسم' },
 			office: { en: 'Office', ar: 'المكتب' },
-			score: { en: 'Tetris score', ar: 'نقاط تتريس' }
+			score: { en: 'Tetris score', ar: 'نقاط تتريس' },
+			// More columns, only for the table settings drawer
+			employeeId: { en: 'Employee ID', ar: 'رقم الموظف' },
+			login: { en: 'Login', ar: 'اسم الدخول' },
+			email: { en: 'Email', ar: 'البريد الإلكتروني' },
+			phone: { en: 'Phone', ar: 'الهاتف' },
+			startDate: { en: 'Start date', ar: 'تاريخ البدء' },
+			grade: { en: 'Grade', ar: 'الدرجة' },
+			costCenter: { en: 'Cost center', ar: 'مركز التكلفة' }
 		},
 		// The filter tags: their names, and the value each one gets when clicked
 		filters: {

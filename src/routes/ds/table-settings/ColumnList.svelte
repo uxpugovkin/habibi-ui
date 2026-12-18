@@ -21,6 +21,9 @@
 		- sort by a column: the sort before drops, ↓ first. The same column again: ↓ / ↑
 	How to reorder: drag a row by its grip. The other rows make room while you drag,
 	sliding into their new place in a quick 120ms (Svelte's flip animation).
+	Several at once: Shift + click rows to select them, then drag one of them — the
+	selected rows move together, in their order. A plain click on a row, or Esc, clears
+	the selection. Clicks on the arrow, the pin and the switch never select.
 -->
 <script>
 	import { flip } from 'svelte/animate';
@@ -39,7 +42,8 @@
 
 	const t = pick(content.tableSettings); // the example texts, in the current language
 
-	let draggedKey = $state(''); // the row being dragged now; '' = none
+	let selectedKeys = $state([]); // rows picked with Shift + click
+	let movingKeys = $state([]); // the rows being dragged now: one, or the selected ones
 
 	// How long a row takes to slide into its new place. Short = crisp.
 	const MOVE_MS = 120;
@@ -63,28 +67,51 @@
 		sortKey = key;
 	}
 
+	// Shift + click picks a row or puts it back; a plain click clears the selection.
+	// Clicks on the arrow, the pin and the switch (buttons and the switch's label) do not count.
+	function clickRow(event, key) {
+		if (event.target.closest('button, label')) return;
+		if (!event.shiftKey) {
+			selectedKeys = [];
+		} else if (selectedKeys.includes(key)) {
+			selectedKeys = selectedKeys.filter((other) => other !== key);
+		} else {
+			selectedKeys = [...selectedKeys, key];
+		}
+	}
+
+	// Dragging a selected row takes all selected rows along; any other row goes alone
+	// (and the selection is cleared).
 	function startDrag(event, key) {
-		draggedKey = key;
+		if (!selectedKeys.includes(key)) selectedKeys = [];
+		movingKeys = selectedKeys.length ? selectedKeys : [key];
 		event.dataTransfer.effectAllowed = 'move';
 		event.dataTransfer.setData('text/plain', key); // Firefox only drags when something is set
 	}
 
-	// While dragging over another row, the dragged one moves into its place right away.
+	// While dragging over another row, the dragged rows move next to it right away:
+	// after it when they come from above, before it when they come from below.
 	function dragOver(event, key) {
 		event.preventDefault(); // "a drop is allowed here"
-		if (!draggedKey || draggedKey === key || sliding) return;
+		if (!movingKeys.length || movingKeys.includes(key) || sliding) return;
 
-		const from = columns.findIndex((column) => column.key === draggedKey);
-		const to = columns.findIndex((column) => column.key === key);
-		const reordered = [...columns];
-		const [moved] = reordered.splice(from, 1);
-		reordered.splice(to, 0, moved);
-		columns = reordered;
+		const isMoving = (column) => movingKeys.includes(column.key);
+		const comingFromAbove =
+			columns.findIndex(isMoving) < columns.findIndex((column) => column.key === key);
+
+		const moving = columns.filter(isMoving); // in their current order
+		const others = columns.filter((column) => !isMoving(column));
+		let at = others.findIndex((column) => column.key === key);
+		if (comingFromAbove) at += 1;
+		others.splice(at, 0, ...moving);
+		columns = others;
 
 		sliding = true;
 		setTimeout(() => (sliding = false), MOVE_MS);
 	}
 </script>
+
+<svelte:window onkeydown={(event) => event.key === 'Escape' && (selectedKeys = [])} />
 
 <div class="list" class:list--tight={tight}>
 	{#each columns as column (column.key)}
@@ -102,12 +129,14 @@
 				sortLabel={t.sortBy}
 				pinLabel={t.pin}
 				unpinLabel={t.unpin}
+				class={selectedKeys.includes(column.key) ? 'selected' : ''}
+				onclick={(event) => clickRow(event, column.key)}
 				draggable="true"
-				dragging={draggedKey === column.key}
+				dragging={movingKeys.includes(column.key)}
 				ondragstart={(event) => startDrag(event, column.key)}
 				ondragover={(event) => dragOver(event, column.key)}
 				ondrop={(event) => event.preventDefault()}
-				ondragend={() => (draggedKey = '')}
+				ondragend={() => (movingKeys = [])}
 			/>
 		</div>
 	{/each}
@@ -118,6 +147,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
+		user-select: none; /* Shift + click would select text otherwise */
+	}
+	/* Rows picked with Shift + click. Guide only for now — not a DragRow state yet. */
+	.list :global(.hb-drag-row.selected) {
+		background: var(--boring-blue-90);
 	}
 	/* In the popover the rows touch (Figma). */
 	.list--tight {

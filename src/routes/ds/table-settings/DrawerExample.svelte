@@ -25,14 +25,17 @@
 
 	const t = pick(content.tableSettings); // the example texts, in the current language
 
+	// 13 columns, not 6: enough for the list to scroll while you drag.
+	const MORE_COLUMNS = true;
+
 	// What the table shows (saved). The table's starting sort: score, ↓.
-	let columns = $state(startingColumns());
+	let columns = $state(startingColumns(MORE_COLUMNS));
 	let sortKey = $state('score');
 	let sortDirection = $state('desc');
 	let open = $state(true);
 
 	// What the panel shows until "Save": a copy of all three.
-	let draft = $state(startingColumns());
+	let draft = $state(startingColumns(MORE_COLUMNS));
 	let draftSortKey = $state('score');
 	let draftSortDirection = $state('desc');
 
@@ -53,7 +56,7 @@
 	}
 
 	function revert() {
-		draft = startingColumns();
+		draft = startingColumns(MORE_COLUMNS);
 		draftSortKey = 'score';
 		draftSortDirection = 'desc';
 	}
@@ -67,7 +70,14 @@
 <svelte:window onkeydown={(event) => event.key === 'Escape' && (open = false)} />
 
 <div class="stage">
-	<TableExample wide layout={columns} bind:sortKey bind:sortDirection viewport={528}>
+	<TableExample
+		wide
+		moreColumns={MORE_COLUMNS}
+		layout={columns}
+		bind:sortKey
+		bind:sortDirection
+		viewport={528}
+	>
 		{#snippet toolbarEnd()}
 			<Button icon="download" label={t.download} />
 			<Button
@@ -102,6 +112,7 @@
 
 				<div class="drawer__list">
 					<ColumnList
+						tight
 						bind:columns={draft}
 						bind:sortKey={draftSortKey}
 						bind:sortDirection={draftSortDirection}
@@ -144,7 +155,9 @@
 		z-index: 20;
 		display: flex;
 		max-width: 100%;
-		background: var(--uncolorful-grey-surface); /* white, as in Figma: a hovered row shows grey on it */
+		background: var(
+			--uncolorful-grey-surface
+		); /* white, as in Figma: a hovered row shows grey on it */
 	}
 	.drawer__body {
 		flex: 1;
@@ -164,13 +177,18 @@
 		margin: 0;
 		color: var(--uncolorful-grey-primary);
 	}
-	/* The list takes the room that is left, and scrolls if it needs more. */
+	/* The list in a box with a 1px line (Figma): the box is as tall as its rows,
+	   and scrolls once they need more room than is left. Drawer only — not the popover. */
 	.drawer__list {
-		flex: 1;
+		flex: 0 1 auto;
 		min-height: 0;
 		overflow-y: auto;
+		border: 1px solid var(--uncolorful-grey-border);
+		border-radius: var(--radius-s);
 	}
+	/* The buttons stay at the bottom, also when the list is short. */
 	.drawer__buttons {
+		margin-top: auto;
 		display: flex;
 		justify-content: space-between;
 		padding: 12px 0 20px;

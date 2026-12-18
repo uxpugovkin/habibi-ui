@@ -29,6 +29,7 @@
 		Table
 		hide              keys of columns to leave out, e.g. ['office']
 		wide              true = the columns are wider than the example, so the table scrolls sideways
+		moreColumns       true = seven more columns after the usual six (the table settings drawer)
 		narrow            true = for the small page inside the app window (AppFrame): the table may
 		                  get narrower there before it starts to scroll sideways
 		pinned            true = the Employee column is pinned
@@ -76,6 +77,7 @@
 		toolbarEnd,
 		hide = [],
 		wide = false,
+		moreColumns = false,
 		narrow = false,
 		pinned = false,
 		layout = null,
@@ -107,7 +109,7 @@
 	/* ---------- Columns ---------- */
 
 	let allColumns = $derived(
-		columnsWith(columnWidths[longTexts ? 'longTexts' : wide ? 'wide' : 'normal'])
+		columnsWith(columnWidths[longTexts ? 'longTexts' : wide ? 'wide' : 'normal'], moreColumns)
 			.filter((column) => !hide.includes(column.key))
 			.map((column) => {
 				if (column.key === 'fullName') {

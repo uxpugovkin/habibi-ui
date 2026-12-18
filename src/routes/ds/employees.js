@@ -55,8 +55,21 @@ export function getEmployees() {
 		office: offices[office],
 		officeId: office,
 		score,
-		photo: photos[index]
+		photo: photos[index],
+		// More columns, only for the table settings drawer (no words: the same in every language)
+		employeeId: `E-${1001 + index}`,
+		login: person,
+		email: `${person}@acme.corp`,
+		phone: `+971 50 ${100 + index} ${2000 + index * 37}`,
+		startDate: `20${15 + (index % 9)}-${pad(((index * 5) % 12) + 1)}-${pad(((index * 7) % 28) + 1)}`,
+		grade: `L${(index % 6) + 1}`,
+		costCenter: `CC-${1040 + (index % 5) * 7}`
 	}));
+}
+
+// 3 → "03"
+function pad(number) {
+	return String(number).padStart(2, '0');
 }
 
 // Which Tag colour each status gets (by status id).
