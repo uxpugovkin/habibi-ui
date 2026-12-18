@@ -265,19 +265,13 @@ export const tableSettingsGuidelines = [
 				id: '1.1',
 				title: 'Option A — Drawer',
 				text: [
-					'Recommended for tables with more than 8 columns.',
-					'One pin. One sort. Never more.',
-					'New pin: old pin drops.',
-					'New sort: old sort drops. Same column again: direction reverses.',
-					'Mouse over a row: pin and arrow show, grey.',
-					'Mouse out: row goes white, controls hide.',
-					'Active pin and active arrow stay on, in accent colour.',
-					'Pointer on the active pin: unpin icon shows. Click to unpin.',
-					'Pinned column goes first in the table and holds when the table scrolls sideways.',
-					'At least 2 columns must stay visible: once only 2 are left, their switch is locked on.',
-					'Changes reach the table on "Save".'
+					'Use the drawer for tables with more than 8 columns. Changes reach the table only when the person clicks "Save".',
+					'A table has one pinned column and one sorted column, never more. Pinning a new column unpins the old one. Sorting by a new column clears the old sort, and clicking the same arrow again reverses the direction. The pinned column moves to the front of the table and stays in place when the table scrolls sideways.',
+					'The pin and the arrow appear in grey when the pointer is over a row, and hide again when it leaves. The active pin and the active arrow always stay visible, in the accent colour. Over the active pin, the icon changes to "unpin": a click unpins the column.',
+					"To move a column, drag its row. To move several columns at once, Shift-click their rows to select them. Selected rows turn light blue. Then drag any selected row, and the others follow it. Shift-click a selected row to unselect it. A plain click or Esc clears the selection, and dragging a row that isn't selected moves only that row.",
+					'At least 2 columns must stay visible. When only 2 are left, their switches lock on.'
 				],
-				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin and one sort, and applies them on "Save".'
+				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin, one sort and the Shift-click selection, and applies them on "Save".'
 			},
 			{
 				id: '1.2',
