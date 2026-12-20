@@ -263,25 +263,25 @@ export const tableSettingsGuidelines = [
 		rules: [
 			{
 				id: '1.1',
-				title: 'Option A — Drawer',
+				title: 'Option A: Drawer',
 				text: [
-					'Use the drawer for tables with more than 8 columns. Changes reach the table only when the person clicks "Save".',
-					'A table has one pinned column and one sorted column, never more. Pinning a new column unpins the old one. Sorting by a new column clears the old sort, and clicking the same arrow again reverses the direction. The pinned column moves to the front of the table and stays in place when the table scrolls sideways.',
-					'The pin and the arrow appear in grey when the pointer is over a row, and hide again when it leaves. The active pin and the active arrow always stay visible, in the accent colour. Over the active pin, the icon changes to "unpin": a click unpins the column.',
-					"To move a column, drag its row. To move several columns at once, Shift-click their rows to select them. Selected rows turn light blue. Then drag any selected row, and the others follow it. Shift-click a selected row to unselect it. A plain click or Esc clears the selection, and dragging a row that isn't selected moves only that row.",
-					'At least 2 columns must stay visible. When only 2 are left, their switches lock on.'
+					'Use the drawer for tables with more than 8 columns. The changes reach the table only when the person clicks "Save".',
+					'A table has at most one pinned column and one sorted column. When the person pins a new column, the old column loses its pin. When the person sorts by a new column, the table drops the old sort. A second click on the same arrow reverses the direction. The pinned column moves to the front of the table and stays in place when the table scrolls sideways.',
+					'The pin and the arrow appear in grey when the pointer is over a row. They hide again when the pointer leaves. The active pin and the active arrow always stay visible, in the accent colour. When the pointer is over the active pin, the icon changes to "unpin", and a click unpins the column.',
+					'To move one column, drag its row. To move several columns at once, Shift-click their rows to select them, then drag one of the selected rows. The selected rows turn light blue, and they all move together. To unselect a row, Shift-click it again. A plain click or Esc clears the selection. If the person drags a row that is not selected, only that row moves.',
+					'At least 2 columns must stay visible. When only 2 visible columns are left, their switches lock on.'
 				],
 				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin, one sort and the Shift-click selection, and applies them on "Save".'
 			},
 			{
 				id: '1.2',
-				title: 'Option B — Popover',
+				title: 'Option B: Popover',
 				text: [
-					'Use the popover for tables with fewer than 8 columns whose data can refresh instantly. Every change reaches the table at once.',
-					'A table has one pinned column and one sorted column, never more. Pinning a new column unpins the old one. Sorting by a new column clears the old sort, and clicking the same arrow again reverses the direction. The pinned column moves to the front of the table and stays in place when the table scrolls sideways.',
-					'The pin and the arrow appear in grey when the pointer is over a row, and hide again when it leaves. The active pin and the active arrow always stay visible, in the accent colour. Over the active pin, the icon changes to "unpin": a click unpins the column.',
-					"To move a column, drag its row. To move several columns at once, Shift-click their rows to select them. Selected rows turn light blue. Then drag any selected row, and the others follow it. Shift-click a selected row to unselect it. A plain click or Esc clears the selection, and dragging a row that isn't selected moves only that row.",
-					'At least 2 columns must stay visible. When only 2 are left, their switches lock on.'
+					'Use the popover for tables with fewer than 8 columns, if their data can refresh instantly. Each change reaches the table at once.',
+					'A table has at most one pinned column and one sorted column. When the person pins a new column, the old column loses its pin. When the person sorts by a new column, the table drops the old sort. A second click on the same arrow reverses the direction. The pinned column moves to the front of the table and stays in place when the table scrolls sideways.',
+					'The pin and the arrow appear in grey when the pointer is over a row. They hide again when the pointer leaves. The active pin and the active arrow always stay visible, in the accent colour. When the pointer is over the active pin, the icon changes to "unpin", and a click unpins the column.',
+					'To move one column, drag its row. To move several columns at once, Shift-click their rows to select them, then drag one of the selected rows. The selected rows turn light blue, and they all move together. To unselect a row, Shift-click it again. A plain click or Esc clears the selection. If the person drags a row that is not selected, only that row moves.',
+					'At least 2 columns must stay visible. When only 2 visible columns are left, their switches lock on.'
 				],
 				code: 'Each column: <DragRow bind:visible hideDisabled={…} pinned sort onpin={…} onsort={…}>. The page keeps one pin, one sort and the Shift-click selection, and applies them at once.'
 			}
