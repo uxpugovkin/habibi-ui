@@ -4,6 +4,14 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// The site is made for screens at least 1024px wide (see min-width in +layout.svelte).
+			// On a smaller screen (a phone) the page is laid out 1024px wide and shown zoomed out
+			// to fit, like a desktop page, instead of being squeezed. Bigger screens keep their width.
+			if (screen.width < 1024) {
+				document.querySelector('meta[name="viewport"]').content = 'width=1024';
+			}
+		</script>
 		<meta name="text-scale" content="scale" />
 		%sveltekit.head%
 	</head>
