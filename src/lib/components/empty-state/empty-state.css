@@ -27,6 +27,7 @@
 	max-width: 312px;
 }
 .hb-empty__title {
+	margin: 0; /* it can be a heading (headingLevel): no browser margins */
 	color: var(--uncolorful-grey-secondary);
 	font: var(--text-body-b-bold);
 }

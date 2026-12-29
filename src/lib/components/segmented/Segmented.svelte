@@ -34,6 +34,10 @@
 		           the mouse and what screen readers say. Default false
 		disabled   true = the whole control cannot be clicked
 
+	Keyboard: the row is one Tab stop (the chosen segment). ← → choose the next segment
+	(on right-to-left pages the arrows follow the reading direction); ↑ ↓ do the same,
+	Home and End jump to the first and the last. Disabled segments are skipped.
+
 	The look lives in ../chip/chip.css (shared with Chip and FilterChip).
 -->
 <script>
@@ -54,9 +58,39 @@
 			typeof option === 'string' ? { value: option, label: option } : option
 		)
 	);
+
+	let row;
+
+	// The segment that takes the Tab key: the chosen one, or else the first that can be clicked.
+	let enabled = $derived(disabled ? [] : items.filter((item) => !item.disabled));
+	let focusValue = $derived(
+		enabled.some((item) => item.value === value) ? value : enabled[0]?.value
+	);
+
+	// Arrows, Home, End: choose another segment and move the focus to it.
+	function onkeydown(event) {
+		if (!enabled.length) return;
+		const at = enabled.findIndex((item) => item.value === focusValue);
+		const rtl = getComputedStyle(row).direction === 'rtl';
+		const forward = ['ArrowDown', rtl ? 'ArrowLeft' : 'ArrowRight'];
+		const back = ['ArrowUp', rtl ? 'ArrowRight' : 'ArrowLeft'];
+
+		let next;
+		if (forward.includes(event.key)) next = (at + 1) % enabled.length;
+		else if (back.includes(event.key)) next = (at - 1 + enabled.length) % enabled.length;
+		else if (event.key === 'Home') next = 0;
+		else if (event.key === 'End') next = enabled.length - 1;
+		else return;
+
+		event.preventDefault();
+		value = enabled[next].value;
+		row.querySelectorAll('[role="radio"]')[items.indexOf(enabled[next])].focus();
+	}
 </script>
 
-<div class="hb-segmented {extraClass}" role="radiogroup">
+<!-- The keys are heard on the row; the segments themselves take the focus. -->
+<!-- svelte-ignore a11y_interactive_supports_focus -->
+<div class="hb-segmented {extraClass}" role="radiogroup" bind:this={row} {onkeydown}>
 	{#each items as item}
 		<button
 			class="hb-chip hb-chip--segment"
@@ -64,6 +98,7 @@
 			type="button"
 			role="radio"
 			aria-checked={item.value === value}
+			tabindex={item.value === focusValue ? 0 : -1}
 			disabled={disabled || item.disabled}
 			aria-label={iconOnly ? item.label : undefined}
 			title={iconOnly ? item.label : undefined}

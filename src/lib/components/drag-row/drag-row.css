@@ -37,6 +37,11 @@
 	color: var(--uncolorful-grey-tertiary);
 	cursor: grab;
 }
+/* The grip reached with the keyboard (when the row can be moved with ↑ / ↓). */
+.hb-drag-row__grip:focus-visible {
+	outline: 2px solid var(--boring-blue-50);
+	border-radius: var(--radius-s);
+}
 
 /* The name and its sort arrow, 2px apart. */
 .hb-drag-row__name {
@@ -96,4 +101,14 @@
 }
 .hb-drag-row__control--on:not(.hb-drag-row__pin--fresh):hover .hb-drag-row__pin-off {
 	display: inline-block;
+}
+
+/* The "how to move" hint of the grip: read by screen readers, not drawn. */
+.hb-drag-row__hint {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }

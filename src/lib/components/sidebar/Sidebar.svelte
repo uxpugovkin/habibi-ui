@@ -30,14 +30,20 @@
 	Props:
 		title       the product name
 		subtitle    the small grey line under it
-		items       the sections. Each one: { id, label, icon }
+		items       the sections. Each one: { id, label, icon, href (optional) }.
+		            With an href the section is a real link (it can be opened in a new tab)
 		active      the id of the section you are in (it is highlighted)
 		onselect    called with the item when a section is clicked. Moving there is up to the page
+		            (for a section with an href, the link moves there by itself)
 		name        the signed-in person. Without it the person (and the line above it) is not shown
 		role        their role (shown in capitals)
 		photo       their photo (optional; without it a profile icon is shown)
 		collapsed   true = only icons, 56px wide. Use bind:collapsed — a click on the person
 		            switches it
+		expandLabel, collapseLabel
+		            what screen readers say for the person button, after the person's name.
+		            Defaults "Expand the menu" / "Collapse the menu" (give your own for another
+		            language)
 
 	Snippets (optional):
 		logo        the product logo. Default: the habibi mark
@@ -67,6 +73,8 @@
 		role = '',
 		photo = '',
 		collapsed = $bindable(false),
+		expandLabel = 'Expand the menu',
+		collapseLabel = 'Collapse the menu',
 		logo,
 		select,
 		menu,
@@ -108,10 +116,14 @@
 		{:else}
 			<nav class="hb-sidebar__items" aria-label={title}>
 				{#each items as item (item.id)}
-					<button
+					<!-- A link when the section has an address, otherwise a button. -->
+					<!-- svelte-ignore a11y_no_static_element_interactions (always an <a> or a <button>) -->
+					<svelte:element
+						this={item.href ? 'a' : 'button'}
 						class="hb-sidebar__item"
 						class:hb-sidebar__item--active={item.id === active}
-						type="button"
+						href={item.href}
+						type={item.href ? undefined : 'button'}
 						aria-current={item.id === active ? 'page' : undefined}
 						aria-label={collapsed ? item.label : undefined}
 						title={collapsed ? item.label : undefined}
@@ -119,7 +131,7 @@
 					>
 						<span class="hb-sidebar__icon"><Icon name={item.icon} size={20} /></span>
 						{#if !collapsed}<span>{item.label}</span>{/if}
-					</button>
+					</svelte:element>
 				{/each}
 			</nav>
 		{/if}
@@ -133,7 +145,7 @@
 			class="hb-sidebar__person"
 			type="button"
 			aria-expanded={!collapsed}
-			aria-label={collapsed ? 'Expand the menu' : 'Collapse the menu'}
+			aria-label="{name}, {collapsed ? expandLabel : collapseLabel}"
 			title={collapsed ? name : undefined}
 			onclick={() => (collapsed = !collapsed)}
 		>

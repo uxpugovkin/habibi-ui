@@ -19,7 +19,7 @@
 	One pin, one sort (table settings rules 1.1 and 1.2):
 		- pin a column: the pin before drops. Pin the pinned one again: unpinned
 		- sort by a column: the sort before drops, ↓ first. The same column again: ↓ / ↑
-	How to reorder: drag a row by its grip. The other rows make room while you drag,
+	How to reorder: drag a row by its grip. With the keyboard: Tab to a grip, then ↑ / ↓. The other rows make room while you drag,
 	sliding into their new place in a quick 120ms (Svelte's flip animation).
 	Several at once: Shift + click rows to select them, then drag one of them — the
 	selected rows move together, in their order. A plain click on a row, or Esc, clears
@@ -80,6 +80,16 @@
 		}
 	}
 
+	// ↑ / ↓ on a grip: the row swaps places with the one above (-1) or below (+1).
+	function move(key, by) {
+		const from = columns.findIndex((column) => column.key === key);
+		const to = from + by;
+		if (to < 0 || to >= columns.length) return;
+		const next = [...columns];
+		[next[from], next[to]] = [next[to], next[from]];
+		columns = next;
+	}
+
 	// Dragging a selected row takes all selected rows along; any other row goes alone
 	// (and the selection is cleared).
 	function startDrag(event, key) {
@@ -129,6 +139,9 @@
 				sortLabel={t.sortBy}
 				pinLabel={t.pin}
 				unpinLabel={t.unpin}
+				moveLabel={t.move}
+				onmoveup={() => move(column.key, -1)}
+				onmovedown={() => move(column.key, 1)}
 				class={selectedKeys.includes(column.key) ? 'selected' : ''}
 				onclick={(event) => clickRow(event, column.key)}
 				draggable="true"

@@ -69,8 +69,9 @@ select.hb-field__input {
 	appearance: none;
 	cursor: pointer;
 }
-/* Select with nothing chosen yet shows its placeholder in the quiet colour. */
-select.hb-field__input:invalid {
+/* Select with nothing chosen yet shows its placeholder in the quiet colour.
+   (Select.svelte sets hb-field--empty; the select is not `required`, so a form still sends.) */
+.hb-field--empty select.hb-field__input {
 	color: var(--field-placeholder);
 }
 .hb-field__chevron {
@@ -120,7 +121,7 @@ select.hb-field__input:invalid {
 	height: 0;
 }
 /* Select: while nothing is chosen, the select itself shows the label text (big, normal colour). */
-.hb-field--big select.hb-field__input:invalid {
+.hb-field--big.hb-field--empty select.hb-field__input {
 	height: 24px;
 	color: var(--field-text);
 	font: var(--text-body-b);

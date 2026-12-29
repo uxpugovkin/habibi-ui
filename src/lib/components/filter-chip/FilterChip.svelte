@@ -19,9 +19,12 @@
 
 	FilterChip only shows the state. Opening a list of choices and keeping the
 	chosen value is up to the page.
+	After the ×, the focus moves to the chip itself (the × is gone), so keyboard users
+	stay where they were.
 	The look lives in ../chip/chip.css (shared with Chip and Segmented).
 -->
 <script>
+	import { tick } from 'svelte';
 	import Icon from '../icon/Icon.svelte';
 	import '../chip/chip.css';
 
@@ -34,9 +37,19 @@
 		disabled = false,
 		class: extraClass = ''
 	} = $props();
+
+	let chip;
+
+	// The × clears the filter; then the focus goes to the chip's main button.
+	async function clear(event) {
+		onclear?.(event);
+		await tick();
+		chip.querySelector('button')?.focus();
+	}
 </script>
 
 <span
+	bind:this={chip}
 	class="hb-chip hb-chip--filter {extraClass}"
 	class:hb-chip--active={value}
 	class:hb-chip--disabled={disabled}
@@ -46,7 +59,7 @@
 			<span class="hb-chip__filter-name">{name}</span>
 			<span class="hb-chip__filter-value">{value}</span>
 		</button>
-		<button type="button" {disabled} aria-label="{clearLabel} {name}" onclick={onclear}>
+		<button type="button" {disabled} aria-label="{clearLabel} {name}" onclick={clear}>
 			<Icon name="close" size={20} />
 		</button>
 	{:else}

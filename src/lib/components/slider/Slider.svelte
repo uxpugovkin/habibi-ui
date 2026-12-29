@@ -42,8 +42,9 @@
 	} = $props();
 
 	// How far along the slider the value is, from 0 to 1. CSS uses it to place the
-	// coloured parts and the bubble.
-	let share = $derived((value - min) / (max - min));
+	// coloured parts and the bubble. Kept between 0 and 1, also for a value outside
+	// min…max, and 0 when min and max are the same (nothing to divide).
+	let share = $derived(max > min ? Math.min(Math.max((value - min) / (max - min), 0), 1) : 0);
 </script>
 
 <span

@@ -85,6 +85,8 @@
 /* One section: a 20px icon in a 16px-wide slot (as in Figma), then the name. */
 .hb-sidebar__item {
 	display: flex;
+	box-sizing: border-box;
+	text-decoration: none; /* a section with an href is a link: no underline */
 	align-items: center;
 	gap: 6px;
 	width: 100%;
@@ -182,6 +184,6 @@
 	width: 8px;
 }
 /* Right-to-left: the arrow points the other way (towards the edge the menu folds to). */
-[dir='rtl'] .hb-sidebar__arrow {
+.hb-sidebar__arrow:dir(rtl) {
 	transform: scaleX(-1);
 }

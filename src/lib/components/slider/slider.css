@@ -83,8 +83,10 @@
 		var(--slider-off) calc(var(--slider-gap-start) + 6px)
 	);
 }
-/* On right-to-left pages the slider runs from right to left. */
-[dir='rtl'] .hb-slider__input::-webkit-slider-runnable-track {
+/* On right-to-left pages the slider runs from right to left.
+   :dir(rtl) follows the real direction of the slider, also inside a dir="ltr" box on an
+   RTL page (unlike [dir='rtl'] .x, which matches any right-to-left parent). */
+.hb-slider__input:dir(rtl)::-webkit-slider-runnable-track {
 	background: linear-gradient(
 		to left,
 		var(--slider-on) var(--slider-gap-start),
@@ -92,7 +94,7 @@
 		var(--slider-off) calc(var(--slider-gap-start) + 6px)
 	);
 }
-[dir='rtl'] .hb-slider__input::-moz-range-track {
+.hb-slider__input:dir(rtl)::-moz-range-track {
 	background: linear-gradient(
 		to left,
 		var(--slider-on) var(--slider-gap-start),
@@ -146,7 +148,7 @@
 	transition: opacity 0.1s;
 	pointer-events: none;
 }
-[dir='rtl'] .hb-slider__bubble {
+.hb-slider__bubble:dir(rtl) {
 	transform: translateX(50%);
 }
 

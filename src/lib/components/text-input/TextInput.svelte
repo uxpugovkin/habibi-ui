@@ -25,6 +25,9 @@
 		disabled     true = cannot be edited
 		…anything else (type, name, oninput, …) is passed straight to the <input>
 
+	Screen readers: the hint or error (and the counter) is read with the field, and an error
+	marks it invalid.
+
 	The look lives in ../field/field.css (shared with Select).
 -->
 <script>
@@ -50,7 +53,14 @@
 
 	// The text under the box: the error wins over the hint.
 	let tip = $derived(error || hint);
-	let counter = $derived(maxlength ? `${value.length} / ${maxlength}` : '');
+	// String(…): the value can also be a number (type="number") or null.
+	let counter = $derived(maxlength ? `${String(value ?? '').length} / ${maxlength}` : '');
+
+	// Ties the text under the box to the input, for screen readers.
+	const uid = $props.id();
+	const tipsId = `${uid}-tips`;
+	let describedBy = $derived(tip || counter ? tipsId : undefined);
+	let invalid = $derived(error ? 'true' : undefined);
 </script>
 
 <label
@@ -69,17 +79,35 @@
 			<!-- Big version: label and input stacked inside the box. -->
 			<span class="hb-field__stack">
 				{#if label}<span class="hb-field__label">{label}</span>{/if}
-				<input class="hb-field__input" bind:value {placeholder} {maxlength} {disabled} {...rest} />
+				<input
+					class="hb-field__input"
+					bind:value
+					{placeholder}
+					{maxlength}
+					{disabled}
+					aria-invalid={invalid}
+					aria-describedby={describedBy}
+					{...rest}
+				/>
 			</span>
 		{:else}
-			<input class="hb-field__input" bind:value {placeholder} {maxlength} {disabled} {...rest} />
+			<input
+				class="hb-field__input"
+				bind:value
+				{placeholder}
+				{maxlength}
+				{disabled}
+				aria-invalid={invalid}
+				aria-describedby={describedBy}
+				{...rest}
+			/>
 		{/if}
 
 		{#if iconEnd}<Icon name={iconEnd} size={20} />{/if}
 	</span>
 
 	{#if tip || counter}
-		<span class="hb-field__tips">
+		<span class="hb-field__tips" id={tipsId}>
 			<span>{tip}</span>
 			<span>{counter}</span>
 		</span>

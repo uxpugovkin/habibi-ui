@@ -23,3 +23,19 @@
 	flex: 1 0 64px;
 	height: 20px;
 }
+
+/* The last tag after one Backspace in an empty box: the next Backspace removes it. */
+.hb-tag-input .hb-tag-input__tag--marked {
+	outline: 2px solid var(--boring-blue-50);
+	outline-offset: -2px;
+}
+
+/* The spoken "Press Backspace again to remove …" line: read by screen readers, not drawn. */
+.hb-tag-input__status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

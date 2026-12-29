@@ -20,7 +20,11 @@
 	it gets lang="ar" and dir="rtl" (see examples.svelte.js).
 
 	On a one-component page (/ds/button…) only the Demo whose title matches is drawn:
-	that page sets the "ds-only" context (see [component]/+page.svelte).
+	that page sets the "ds-only" context (see [component]/+page.svelte). There the title
+	is the page's <h1>; on the long /ds page it is an <h3> under the section's <h2>.
+
+	The docs texts (title, about, more) are English: in right-to-left mode they are kept
+	left to right inside (dir="ltr" on a span), so the full stop stays at their end.
 -->
 <script>
 	import { getContext } from 'svelte';
@@ -40,14 +44,16 @@
 {#if shown}
 	<section class="demo" id={slug(title)}>
 		<header>
-			<h3 class="hb-text-h3">{title}</h3>
-			{#if figma}<span class="hb-text-body-d">Figma page: {figma}</span>{/if}
+			<svelte:element this={only ? 'h1' : 'h3'} class="demo__title hb-text-h3">
+				<span dir="ltr">{title}</span>
+			</svelte:element>
+			{#if figma}<span class="hb-text-body-d" dir="ltr">Figma page: {figma}</span>{/if}
 		</header>
-		{#if about}<p class="hb-text-body-c">{about}</p>{/if}
+		{#if about}<p class="hb-text-body-c"><span dir="ltr">{about}</span></p>{/if}
 		<div class="demo__stage" class:demo__stage--column={column} {lang} dir={directionOf(lang)}>
 			{@render children()}
 		</div>
-		{#if more}<p class="hb-text-body-c">{@render more()}</p>{/if}
+		{#if more}<p class="hb-text-body-c"><span dir="ltr">{@render more()}</span></p>{/if}
 	</section>
 {/if}
 
@@ -65,7 +71,7 @@
 		justify-content: space-between;
 		gap: 12px;
 	}
-	h3,
+	.demo__title,
 	p {
 		margin: 0;
 	}

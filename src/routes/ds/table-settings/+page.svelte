@@ -27,7 +27,7 @@
 	<title>Table settings · Habibi UI</title>
 </svelte:head>
 
-<Guide chapters={tableSettingsGuidelines} {exampleFor} />
+<Guide title="Table settings guidelines" chapters={tableSettingsGuidelines} {exampleFor} />
 
 <!-- ════════════════════════ THE EXAMPLES ════════════════════════ -->
 

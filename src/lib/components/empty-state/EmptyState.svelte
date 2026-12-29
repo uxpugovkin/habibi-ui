@@ -26,6 +26,12 @@
 		title         the bold line. Leave it out to use the text from Figma
 		description   the explanation under it. Leave it out to use the text from Figma
 		image         address of your own picture. Replaces the mascot
+		headingLevel  2 … 6 = the title is a heading (<h2> … <h6>), so screen-reader users
+		              can jump to it. Pick the one that follows the page's headings.
+		              Default: none (the title is plain text)
+
+	Other languages: the default texts are English (the words from Figma).
+	For another language, pass `title` and `description` — that is the way to translate it.
 
 	Buttons: put them between the tags.
 -->
@@ -76,6 +82,7 @@
 		title = '',
 		description = '',
 		image = '',
+		headingLevel = 0,
 		children,
 		class: extraClass = ''
 	} = $props();
@@ -89,7 +96,9 @@
 	<img class="hb-empty__picture" src={image || preset.mascot} alt="" width="128" height="128" />
 
 	<div class="hb-empty__text">
-		<div class="hb-empty__title">{title || preset.title}</div>
+		<svelte:element this={headingLevel ? `h${headingLevel}` : 'div'} class="hb-empty__title">
+			{title || preset.title}
+		</svelte:element>
 		<div class="hb-empty__description">{description || preset.description}</div>
 	</div>
 

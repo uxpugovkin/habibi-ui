@@ -25,7 +25,10 @@
 		big          true = tall version (Figma "compact = False"). Default false.
 		             While nothing is chosen, only the label shows, big (no placeholder)
 		disabled     true = cannot be changed
-		…anything else (name, onchange, …) is passed straight to the <select>
+		…anything else (name, required, onchange, …) is passed straight to the <select>.
+		             A Select is optional in a form unless you pass `required`
+
+	Screen readers: the hint or error is read with the field, and an error marks it invalid.
 
 	Kept simple on purpose: this is the browser's own <select> with our look,
 	so the opened list is drawn by the browser. It works with keyboard and
@@ -60,6 +63,13 @@
 	let tip = $derived(error || hint);
 	let empty = $derived(value === '' || value == null);
 
+	// A value that is none of the options shows as an empty box, not as the first option.
+	let known = $derived(items.some((item) => item.value === value));
+
+	// Ties the hint or error under the box to the select, for screen readers.
+	const uid = $props.id();
+	const tipsId = `${uid}-tips`;
+
 	// The grey text shown while nothing is chosen.
 	// Big select: the label itself takes that place, big; it moves up once something is chosen.
 	let emptyText = $derived(big ? label || placeholder : placeholder);
@@ -67,16 +77,16 @@
 
 <!-- The <select> itself, used in both sizes below. -->
 {#snippet control()}
-	<!-- `required` lets CSS know when nothing is chosen yet, to grey out the placeholder. -->
 	<select
 		class="hb-field__input"
 		bind:value
 		{disabled}
-		required
 		aria-label={big ? label || undefined : undefined}
+		aria-invalid={error ? 'true' : undefined}
+		aria-describedby={tip ? tipsId : undefined}
 		{...rest}
 	>
-		{#if emptyText}<option value="" disabled hidden>{emptyText}</option>{/if}
+		{#if emptyText || !known}<option value="" disabled hidden>{emptyText}</option>{/if}
 		{#each items as item}
 			<option value={item.value} disabled={item.disabled}>{item.label}</option>
 		{/each}
@@ -86,6 +96,7 @@
 <label
 	class="hb-field {extraClass}"
 	class:hb-field--big={big}
+	class:hb-field--empty={empty}
 	class:hb-field--error={error}
 	class:hb-field--disabled={disabled}
 >
@@ -105,6 +116,6 @@
 	</span>
 
 	{#if tip}
-		<span class="hb-field__tips"><span>{tip}</span></span>
+		<span class="hb-field__tips"><span id={tipsId}>{tip}</span></span>
 	{/if}
 </label>

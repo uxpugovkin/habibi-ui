@@ -12,9 +12,10 @@
 	height: 40px;
 	border-radius: var(--radius-full);
 	overflow: hidden;
-	/* The grey background shown when there is no photo. Same in every theme, as in Figma. */
-	background: linear-gradient(#d9dbe0, #b8bdc4);
-	color: #12100e;
+	/* The grey background and the profile icon shown when there is no photo (Figma variables
+	   uncolorful-grey/border and uncolorful-grey/primary). */
+	background: var(--uncolorful-grey-border);
+	color: var(--uncolorful-grey-primary);
 }
 .hb-avatar--s {
 	width: 32px;

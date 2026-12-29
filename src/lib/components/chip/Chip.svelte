@@ -13,7 +13,10 @@
 		active     true = on (blue). Use bind:active to let a click toggle it
 		icon       icon name shown before the text
 		disabled   true = cannot be clicked
-		…anything else (onclick, …) is passed straight to the <button>
+		onclick    your own click handler. It REPLACES the toggle: the chip then does not switch
+		           itself, the page sets `active` (good for chips that work like tabs:
+		             <Chip active={tab === 'data'} onclick={() => (tab = 'data')}>Data</Chip>)
+		…anything else is passed straight to the <button>
 
 	Text: put it between the tags.
 	The look lives in chip.css (shared with Segmented and FilterChip).

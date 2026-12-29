@@ -27,6 +27,10 @@
 		give the row goes onto it, so the page can add the browser's drag events:
 		draggable="true", ondragstart={…}, ondragover={…}, ondragend={…}
 
+		Moving without a mouse (keyboard users, WCAG 2.5.7): give onmoveup and onmovedown.
+		The grip then takes the focus, and ↑ / ↓ on it call them. Moving is up to the page:
+		<DragRow label="Status" onmoveup={() => move('status', -1)} onmovedown={() => move('status', 1)} />
+
 	How the pin and the arrow show:
 		- pointer over the row (or keyboard focus in it): row turns grey, pin and arrow show, grey
 		- pointer out: row is white again, the grey ones hide
@@ -50,11 +54,17 @@
 		sortLabel      … for the arrow: "Sort by" → "Sort by Status".  Default "Sort by"
 		pinLabel       … for the pin:   "Pin" → "Pin Status".  Default "Pin"
 		unpinLabel     … for the pinned pin: "Unpin" → "Unpin Status".  Default "Unpin"
+		onmoveup       called on ↑ while the grip has the focus (move the row up one place)
+		onmovedown     called on ↓ while the grip has the focus (move the row down one place)
+		moveLabel      … for the grip: "Move" → "Move Status".  Default "Move"
+		moveHint       … read after the grip's name, says how to use it.
+		               Default "Use the up and down arrows to move it"
 		…anything else (draggable, ondragstart, …) is passed straight to the row
 
 	The look lives in drag-row.css.
 -->
 <script>
+	import { tick } from 'svelte';
 	import Icon from '../icon/Icon.svelte';
 	import Switch from '../switch/Switch.svelte';
 	import './drag-row.css';
@@ -72,6 +82,10 @@
 		sortLabel = 'Sort by',
 		pinLabel = 'Pin',
 		unpinLabel = 'Unpin',
+		onmoveup,
+		onmovedown,
+		moveLabel = 'Move',
+		moveHint = 'Use the up and down arrows to move it',
 		class: extraClass = '',
 		...rest
 	} = $props();
@@ -86,10 +100,42 @@
 	}
 
 	let pinName = $derived(`${pinned ? unpinLabel : pinLabel} ${label}`);
+
+	// Ties the "how to move" hint to the grip, for screen readers.
+	const uid = $props.id();
+	const hintId = `${uid}-hint`;
+
+	// ↑ / ↓ on the grip ask the page to move the row.
+	let movable = $derived(!!(onmoveup || onmovedown));
+	async function gripKey(event) {
+		const move = { ArrowUp: onmoveup, ArrowDown: onmovedown }[event.key];
+		if (!move) return;
+		event.preventDefault(); // the arrows would also scroll the page
+		const grip = event.currentTarget;
+		move();
+		// When the page moves the row, the browser drops the focus: give it back to the grip.
+		await tick();
+		grip.focus();
+	}
 </script>
 
 <div class="hb-drag-row {extraClass}" class:hb-drag-row--dragging={dragging} {...rest}>
-	<span class="hb-drag-row__grip"><Icon name="move" size={24} /></span>
+	{#if movable}
+		<!-- A span with role="button", not a <button>: Firefox does not start a drag on a <button>. -->
+		<span
+			class="hb-drag-row__grip"
+			role="button"
+			tabindex="0"
+			aria-label="{moveLabel} {label}"
+			aria-describedby={hintId}
+			aria-keyshortcuts="ArrowUp ArrowDown"
+			onkeydown={gripKey}><Icon name="move" size={24} /></span
+		>
+		<!-- Not drawn; read by screen readers after the grip's name. -->
+		<span class="hb-drag-row__hint" id={hintId}>{moveHint}</span>
+	{:else}
+		<span class="hb-drag-row__grip"><Icon name="move" size={24} /></span>
+	{/if}
 
 	<span class="hb-drag-row__name">
 		<span class="hb-drag-row__label">{label}</span>
@@ -124,10 +170,6 @@
 				<Icon name="pin-off" class="hb-drag-row__pin-off" />
 			</button>
 		{/if}
-		<Switch
-			bind:checked={visible}
-			label="{showLabel} {label}"
-			disabled={hideDisabled && visible}
-		/>
+		<Switch bind:checked={visible} label="{showLabel} {label}" disabled={hideDisabled && visible} />
 	</span>
 </div>

@@ -36,11 +36,13 @@
 .hb-badge--progress {
 	--badge-colour: var(--boring-blue-50);
 }
-/* Neutral is the odd one: white with a thin outline and dark text. */
+/* Neutral is the odd one: the surface colour with a thin outline and grey text (as in Figma:
+   uncolorful-grey/surface, uncolorful-grey/border, uncolorful-grey/primary). All three follow
+   the theme, so the digit stays readable in dark themes too. */
 .hb-badge--neutral {
-	--badge-colour: var(--pure-0);
+	--badge-colour: var(--uncolorful-grey-surface);
 	box-shadow: inset 0 0 0 1px var(--uncolorful-grey-border);
-	color: #353230; /* always dark: the badge stays white in dark themes too */
+	color: var(--uncolorful-grey-primary);
 }
 
 /* The nine accent colours: colour="accent-1" … "accent-9". */

@@ -156,7 +156,6 @@
 	padding-inline-start: 4px;
 }
 
-/* Disabled: grey, with or without a value. */
 /* Disabled: grey, with or without a value. Hover and press change nothing. */
 .hb-chip--filter.hb-chip--disabled,
 .hb-chip--filter.hb-chip--disabled:hover,

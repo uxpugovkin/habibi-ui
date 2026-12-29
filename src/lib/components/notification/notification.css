@@ -20,10 +20,17 @@
 	color: var(--notification-icon);
 }
 
-/* The text takes all the free room and pushes the × to the end. */
+/* The text takes all the free room and pushes the × to the end.
+   A very long word breaks, so it stays inside the box on a narrow screen. */
 .hb-notification__text {
 	flex: 1;
 	min-width: 0;
+	overflow-wrap: anywhere;
+}
+/* The icon and the × keep their size; only the text gets narrower. */
+.hb-notification > .hb-icon,
+.hb-notification > .hb-btn {
+	flex: none;
 }
 
 /* ---------- Types ---------- */

@@ -33,7 +33,8 @@
 		align      "end" = stick to the far side (good for numbers)
 		wrap       true = long text wraps instead of being cut with "…" right away.
 		           In a row it takes at most 3 lines; what is left after that is cut
-		pinned     true = stays in place when the table scrolls sideways (needs a width in px)
+		pinned     true = stays in place when the table scrolls sideways (needs a width in px:
+		           a number. Without one the browser console warns)
 
 	────────────────────────────────────────────────────────────────────────────
 	PROPS — everything except `columns` and `rows` is optional. Turn on what you need.
@@ -41,7 +42,8 @@
 	Data
 		columns         the list of columns (see above)
 		rows            the data: a list of objects. Each object is one row
-		rowKey          name of the field that tells rows apart (unique in every row).  Default "id"
+		rowKey          name of the field that tells rows apart (unique in every row).  Default "id".
+		                Two rows with the same key: the console warns, the table still draws
 		cell            snippet to draw a cell yourself (tags, avatars…). Gets (row, column)
 		empty           snippet shown instead of the rows when there are none (e.g. an EmptyState)
 
@@ -51,7 +53,8 @@
 		onsort          called with the column key when a sortable header is clicked
 
 	Rows
-		onrowclick      called with the row when a row is clicked
+		onrowclick      called with the row when a row is clicked. The rows can then also be
+		                reached with Tab and opened with Enter or Space
 		selected        the key of ONE row to highlight (its value of the `rowKey` field)
 		actions         snippet with buttons for one row, shown on hover. Gets (row)
 		actionsWidth    give a number (px) to put the actions in their own column.
@@ -85,7 +88,8 @@
 	Words the table writes itself (only needed for another language)
 		texts           any of these, the rest stay English:
 		                  { selectAll: 'Select all rows',            ← screen readers
-		                    selectRow: 'Select row',                  ← screen readers
+		                    selectRow: 'Select row',                  ← screen readers, followed
+		                                                                by the row's first cell
 		                    whichRows: 'Which rows to select',        ← screen readers
 		                    rowsOnPage: 'Rows on this page',          ← the list under "select all"
 		                    allRows: 'All rows in the table' }        ← the same list
@@ -140,6 +144,9 @@
 	};
 	let words = $derived({ ...englishTexts, ...texts });
 
+	// A name unique to this table, for the ids that tie a row checkbox to its row's first cell.
+	const uid = $props.id();
+
 	const CHECK_WIDTH = 32; // width of the checkbox column, px
 
 	// How many columns of cells there are in total (used by the "empty" row).
@@ -162,7 +169,7 @@
 		for (const column of columns) {
 			if (!column.pinned) continue;
 			result[column.key] = distance;
-			distance += column.width ?? 0;
+			distance += typeof column.width === 'number' ? column.width : 0;
 		}
 		return result;
 	});
@@ -176,6 +183,55 @@
 		return row[rowKey];
 	}
 
+	// Two rows with the same key would break the list: then the rows are told apart by
+	// their place instead, and the console says which key is doubled.
+	let doubledKey = $derived.by(() => {
+		const seen = new Set();
+		for (const row of rows) {
+			const key = keyOf(row);
+			if (key === undefined) continue;
+			if (seen.has(key)) return key;
+			seen.add(key);
+		}
+		return undefined;
+	});
+	let keysAreUnique = $derived(doubledKey === undefined);
+
+	// A pinned column without a width in px: the pinned columns after it sit in the wrong place.
+	let pinnedWithoutWidth = $derived(
+		columns.find((column) => column.pinned && typeof column.width !== 'number')?.key
+	);
+
+	// Helpful messages while building. An $effect, so each is said once, not on every sort.
+	$effect(() => {
+		if (doubledKey !== undefined)
+			console.warn(
+				`[Table] two rows have the same ${rowKey} "${doubledKey}". Keys must be unique.`
+			);
+	});
+	$effect(() => {
+		if (pinnedWithoutWidth !== undefined)
+			console.warn(
+				`[Table] the pinned column "${pinnedWithoutWidth}" needs a width in px (a number), ` +
+					'so the pinned columns after it know where to sit.'
+			);
+	});
+
+	// Enter or Space on a focused row opens it, like a click.
+	// Keys pressed on a button or a link inside the row are theirs, not the row's.
+	function rowKeydown(event, row) {
+		if (event.target !== event.currentTarget) return;
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		event.preventDefault(); // Space would scroll the page
+		onrowclick(row);
+	}
+
+	// What a screen reader says for a sortable header that is sorted.
+	function ariaSort(column) {
+		if (!column.sortable || column.key !== sortKey) return undefined;
+		return sortDirection === 'desc' ? 'descending' : 'ascending';
+	}
+
 	// How many of the rows on screen are ticked: decides the header checkbox.
 	let tickedHere = $derived(rows.filter((row) => selection.includes(keyOf(row))).length);
 	let headerState = $derived(
@@ -184,6 +240,7 @@
 	const checkIcons = { false: 'uncheck', true: 'check', mixed: 'semi-check' };
 
 	let menuOpen = $state(false); // the "this page / all rows" menu
+	let selectAllButton = $state(); // the header checkbox, which opens that menu
 
 	function toggleRow(row) {
 		const key = keyOf(row);
@@ -217,8 +274,16 @@
 	});
 </script>
 
-<!-- Clicking anywhere else closes the "this page / all rows" menu. -->
-<svelte:window onclick={() => (menuOpen = false)} />
+<!-- Clicking anywhere else, or Esc, closes the "this page / all rows" menu.
+     After Esc the focus goes back to the header checkbox. -->
+<svelte:window
+	onclick={() => (menuOpen = false)}
+	onkeydown={(event) => {
+		if (event.key !== 'Escape' || !menuOpen) return;
+		menuOpen = false;
+		selectAllButton?.focus();
+	}}
+/>
 
 <!-- ─── One header cell. ─── -->
 {#snippet headerCell(column)}
@@ -228,6 +293,7 @@
 		class:hb-table__cell--pinned={column.pinned}
 		class:hb-table__cell--pinned-last={column.key === lastPinnedKey}
 		style:inset-inline-start={column.pinned ? `${pinnedAt[column.key]}px` : undefined}
+		aria-sort={ariaSort(column)}
 	>
 		{#if column.sortable}
 			<button class="hb-table__sort" type="button" onclick={() => onsort?.(column.key)}>
@@ -300,6 +366,8 @@
 								role="checkbox"
 								aria-checked={headerState}
 								aria-label={words.selectAll}
+								aria-expanded={allRows ? menuOpen : undefined}
+								bind:this={selectAllButton}
 								onclick={(event) => {
 									event.stopPropagation(); // do not let the window handler close the menu we just opened
 									toggleAll();
@@ -309,7 +377,7 @@
 							</button>
 
 							{#if menuOpen}
-								<Menu class="hb-table__check-menu" label={words.whichRows}>
+								<Menu class="hb-table__check-menu" label={words.whichRows} focusOnOpen>
 									<MenuItem onclick={() => selectRows(rows)}>{words.rowsOnPage}</MenuItem>
 									<MenuItem onclick={() => selectRows(allRows)}>{words.allRows}</MenuItem>
 								</Menu>
@@ -330,10 +398,14 @@
 			</thead>
 
 			<tbody>
-				{#each rows as row (keyOf(row) ?? row)}
+				{#each rows as row, index (keysAreUnique ? (keyOf(row) ?? row) : index)}
+					<!-- With `onrowclick` the row can be reached with Tab and opened with Enter. -->
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 					<tr
 						class:hb-table__row--selected={selected !== undefined && keyOf(row) === selected}
+						tabindex={onrowclick ? 0 : undefined}
 						onclick={() => onrowclick?.(row)}
+						onkeydown={onrowclick ? (event) => rowKeydown(event, row) : undefined}
 					>
 						{#if selectable}
 							<td
@@ -341,12 +413,15 @@
 								class:hb-table__cell--pinned={hasPinned}
 								style:inset-inline-start={hasPinned ? '0px' : undefined}
 							>
+								<!-- Its name is "Select row" + the row's first cell, e.g. "Select row Brenda Cooper". -->
 								<button
 									class="hb-table__check"
 									type="button"
 									role="checkbox"
+									id="{uid}-check-{index}"
 									aria-checked={selection.includes(keyOf(row)) ? 'true' : 'false'}
 									aria-label={words.selectRow}
+									aria-labelledby="{uid}-check-{index} {uid}-first-{index}"
 									onclick={(event) => {
 										event.stopPropagation(); // ticking a row is not a click on the row
 										toggleRow(row);
@@ -357,8 +432,9 @@
 							</td>
 						{/if}
 
-						{#each columns as column}
+						{#each columns as column, columnIndex}
 							<td
+								id={columnIndex === 0 ? `${uid}-first-${index}` : undefined}
 								class:hb-table__cell--end={column.align === 'end'}
 								class:hb-table__cell--wrap={column.wrap}
 								class:hb-table__cell--pinned={column.pinned}

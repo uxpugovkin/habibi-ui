@@ -23,7 +23,8 @@
 
 	Props:
 		nodes      the tree. Each node:
-		             id         something unique (used to remember what is open and selected)
+		             id         something unique (used to remember what is open and selected).
+		                        Two nodes with the same id: the console warns, the tree still draws
 		             label      the text
 		             children   the nodes inside it. A node WITH children is a folder —
 		                        even an empty one (children: []). A node without them is a file
@@ -94,6 +95,24 @@
 		return result;
 	}
 
+	// Two nodes with the same id would break the list: then the rows are told apart by
+	// their place instead, and the console says which id is doubled.
+	let doubledId = $derived.by(() => {
+		const seen = new Set();
+		for (const { node } of rows) {
+			if (seen.has(node.id)) return node.id;
+			seen.add(node.id);
+		}
+		return undefined;
+	});
+	let idsAreUnique = $derived(doubledId === undefined);
+
+	// An $effect, so the message is said once, not every time a folder opens.
+	$effect(() => {
+		if (doubledId !== undefined)
+			console.warn(`[Tree] two nodes have the same id "${doubledId}". Ids must be unique.`);
+	});
+
 	function isFolder(node) {
 		return Array.isArray(node.children);
 	}
@@ -113,7 +132,7 @@
 </script>
 
 <ul class="hb-tree {extraClass}">
-	{#each rows as { node, lines } (node.id)}
+	{#each rows as { node, lines }, index (idsAreUnique ? node.id : index)}
 		{@const folder = isFolder(node)}
 		{@const isSelected = !folder && node.id === selected}
 		{@const icon = node.icon ?? (folder ? 'folder' : 'doc')}

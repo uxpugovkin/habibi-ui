@@ -266,6 +266,14 @@
 .hb-table--clickable tbody tr {
 	cursor: pointer;
 }
+/* A clickable row reached with the keyboard: highlighted, with a blue line around it. */
+.hb-table--clickable tbody tr:focus-visible {
+	outline: 2px solid var(--boring-blue-50);
+	outline-offset: -2px;
+}
+.hb-table--clickable tbody tr:focus-visible td {
+	background: var(--boring-blue-90);
+}
 .hb-table tbody tr.hb-table__row--selected td {
 	background: var(--boring-blue-90);
 }
@@ -343,7 +351,8 @@
 	padding: 0;
 	overflow: visible;
 }
-/* The buttons. Hidden until the row is hovered (or reached with the keyboard). */
+/* The buttons. Hidden until the row is hovered (or reached with the keyboard).
+   Hidden with opacity, not visibility: hidden buttons must still be reachable with Tab. */
 .hb-table__actions {
 	display: flex;
 	align-items: center;
@@ -351,11 +360,11 @@
 	gap: 0;
 	height: 36px;
 	padding-inline: 12px 6px;
-	visibility: hidden;
+	opacity: 0;
 }
 .hb-table tr:hover .hb-table__actions,
 .hb-table tr:focus-within .hb-table__actions {
-	visibility: visible;
+	opacity: 1;
 }
 
 /* Overlay style (the default): the cell has no width of its own; the buttons

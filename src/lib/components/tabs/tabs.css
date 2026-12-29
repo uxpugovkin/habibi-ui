@@ -6,6 +6,13 @@
 .hb-tabs {
 	display: flex;
 	gap: var(--tabs-gap, 12px); /* set --tabs-gap on a parent to space them differently */
+	/* In a narrow place the row scrolls sideways instead of sticking out (no scrollbar is
+	   drawn; the browser scrolls the focused tab into view, and touch or trackpad scrolls). */
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.hb-tabs::-webkit-scrollbar {
+	display: none;
 }
 
 /* Every tab has a 2px line under it. It is see-through until you hover, press or open the tab.

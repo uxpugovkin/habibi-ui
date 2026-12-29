@@ -15,7 +15,7 @@
 	and GoatCounter itself ignores localhost (e.g. `npm run preview`).
 */
 
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { resolve } from '$app/paths';
 
 const HOME = resolve('/'); // "/" here, "/habibi-ui/" on GitHub Pages

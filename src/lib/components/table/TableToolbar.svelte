@@ -26,20 +26,24 @@
 	It also works on its own, without a table around it.
 
 	Props (all optional):
-		title      a heading above the toolbar. Only needed if the page has other
-		           content besides the table
-		children   the search and the filters (they wrap to a new line if they do not fit)
-		end        snippet with the buttons at the far side
+		title         a heading above the toolbar. Only needed if the page has other
+		              content besides the table
+		headingLevel  which heading the title is: 2 = <h2> … 6 = <h6>.  Default 3.
+		              Pick the one that follows the page's headings (no skipped levels)
+		children      the search and the filters (they wrap to a new line if they do not fit)
+		end           snippet with the buttons at the far side
 
 	It only places things. What the search and the filters do is up to the page.
 -->
 <script>
 	import './table.css';
 
-	let { title = '', children, end, class: extraClass = '' } = $props();
+	let { title = '', headingLevel = 3, children, end, class: extraClass = '' } = $props();
 </script>
 
-{#if title}<h3 class="hb-table-title">{title}</h3>{/if}
+{#if title}
+	<svelte:element this={`h${headingLevel}`} class="hb-table-title">{title}</svelte:element>
+{/if}
 
 <div class="hb-table-toolbar {extraClass}">
 	{@render children?.()}

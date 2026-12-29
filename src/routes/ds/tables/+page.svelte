@@ -57,7 +57,7 @@
 	<title>Table guidelines · Habibi UI</title>
 </svelte:head>
 
-<Guide chapters={tableGuidelines} {exampleFor} />
+<Guide title="Table guidelines" chapters={tableGuidelines} {exampleFor} />
 
 <!-- ════════════════════════ THE EXAMPLES ════════════════════════
      One snippet per rule, in the order of the rules.

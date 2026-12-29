@@ -65,7 +65,7 @@
 						bind:value={query}
 					/>
 				</div>
-				<div class="hb-menu__heading">cyber-security-tenant</div>
+				<div class="hb-menu__heading" role="presentation">cyber-security-tenant</div>
 				<div class="picker__list hb-scroll">
 					{#each matching as domain (domain)}
 						<MenuItem

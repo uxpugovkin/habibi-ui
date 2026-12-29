@@ -119,7 +119,7 @@
 		<MenuItem icon="edit">{t.rename}</MenuItem>
 		<MenuItem icon="duplicate">{t.duplicate}</MenuItem>
 		<MenuItem icon="archive" disabled>{t.archive}</MenuItem>
-		<div class="hb-menu__heading">{t.sortBy}</div>
+		<div class="hb-menu__heading" role="presentation">{t.sortBy}</div>
 		<MenuItem checked={sort === 'name'} onclick={() => (sort = 'name')}>{t.name}</MenuItem>
 		<MenuItem checked={sort === 'date'} onclick={() => (sort = 'date')}>{t.lastSync}</MenuItem>
 	</Menu>

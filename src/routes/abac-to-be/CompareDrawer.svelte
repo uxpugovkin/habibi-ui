@@ -97,7 +97,7 @@
 								>{item.fullName ?? 'No full name'}</MenuItem
 							>
 						{:else}
-							<div class="hb-menu__heading">No users match "{typed}"</div>
+							<div class="hb-menu__heading" role="presentation">No users match "{typed}"</div>
 						{/each}
 					</Menu>
 				</div>

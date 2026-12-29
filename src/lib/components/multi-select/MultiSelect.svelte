@@ -42,10 +42,17 @@
 		disabled     true = cannot be changed
 
 	How it behaves:
-		- a click on the box opens the list; a click anywhere else, or Esc, closes it
+		- a click on the box opens the list; a click anywhere else, or Esc, closes it.
+		  Opening one MultiSelect closes any other that is open
 		- ticking a row adds a tag, unticking removes it; the list stays open
 		  (options with a subtitle: clicking the row adds or removes its tick)
 		- with many tags the box grows taller, the tags wrap to new lines
+
+	Keyboard: Enter or Space on the box opens the list and moves into it; ↓ ↑ Home End move
+	between the rows; Space ticks; Esc closes the list and goes back to the box; Tab out of
+	the list closes it.
+	Screen readers: the box is named by the label and the chosen options; the hint or error
+	is read with it.
 
 	The look of the box lives in ../field/field.css (shared with TextInput and Select);
 	what is special here lives in ./multi-select.css.
@@ -75,6 +82,11 @@
 	} = $props();
 
 	let open = $state(false);
+	let root; // the whole component
+	let box; // the button that opens the list
+
+	// Ids that tie the label, the list and the text under the box to the button.
+	const uid = $props.id();
 
 	// Accept both 'Text' and { value, label }: turn everything into { value, label }.
 	let items = $derived(
@@ -94,6 +106,25 @@
 		return max > 0 && value.length >= max && !value.includes(item.value);
 	}
 
+	// A click outside this MultiSelect closes its list. Listened to in the capture phase,
+	// so a page that stops clicks (stopPropagation) does not keep the list open.
+	function closeOnOutsideClick(event) {
+		if (open && !root.contains(event.target)) open = false;
+	}
+
+	// Esc closes the list. If the focus was in it, the focus goes back to the box.
+	function closeOnEscape(event) {
+		if (event.key !== 'Escape' || !open) return;
+		open = false;
+		if (root.contains(document.activeElement)) box.focus();
+	}
+
+	// Tab out of the component closes the list. (Only when the focus really goes to
+	// something else on the page: a mouse click is handled by closeOnOutsideClick.)
+	function closeOnFocusOut(event) {
+		if (open && event.relatedTarget && !root.contains(event.relatedTarget)) open = false;
+	}
+
 	// Tick or untick one option.
 	function toggle(item) {
 		value = value.includes(item.value)
@@ -103,12 +134,7 @@
 </script>
 
 <!-- A click anywhere else, or Esc, closes the list. -->
-<svelte:window
-	onclick={() => (open = false)}
-	onkeydown={(event) => {
-		if (event.key === 'Escape') open = false;
-	}}
-/>
+<svelte:window onclickcapture={closeOnOutsideClick} onkeydown={closeOnEscape} />
 
 <!-- The tags (or the summary), or the placeholder while nothing is chosen. Used in both sizes below. -->
 {#snippet content()}
@@ -125,24 +151,29 @@
 	</span>
 {/snippet}
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
 	class="hb-field hb-multi-select {extraClass}"
 	class:hb-field--big={big}
 	class:hb-field--error={error}
 	class:hb-field--disabled={disabled}
 	class:hb-multi-select--open={open}
-	onclick={(event) => event.stopPropagation()}
+	bind:this={root}
+	onfocusout={closeOnFocusOut}
 >
-	{#if label && !big}<span class="hb-field__label">{label}</span>{/if}
+	{#if label && !big}<span class="hb-field__label" id="{uid}-label">{label}</span>{/if}
 
-	<!-- The box is a button: click it (or press Enter on it) to open the list. -->
+	<!-- The box is a button: click it (or press Enter on it) to open the list.
+	     Its name: the label, then what it shows (the tags, the summary or the placeholder). -->
 	<button
 		type="button"
 		class="hb-field__body"
-		aria-haspopup="listbox"
+		id="{uid}-box"
 		aria-expanded={open}
+		aria-controls={open ? `${uid}-list` : undefined}
+		aria-labelledby={label && !big ? `${uid}-label ${uid}-box` : undefined}
+		aria-describedby={tip || counter ? `${uid}-tips` : undefined}
 		{disabled}
+		bind:this={box}
 		onclick={() => (open = !open)}
 	>
 		{#if icon}<Icon name={icon} size={20} />{/if}
@@ -162,12 +193,14 @@
 
 	<!-- The list: one row per option — a checkbox, or a drop-list row when it has a subtitle. -->
 	{#if open}
-		<div class="hb-multi-select__list">
-			<Menu label={label || placeholder}>
+		<!-- A group of checkboxes (not a menu: the rows are ticked, not run). -->
+		<div class="hb-multi-select__list" id="{uid}-list">
+			<Menu role="group" label={label || placeholder} focusOnOpen>
 				{#each items as item}
 					{#if item.subtitle}
 						<!-- With a second line: a drop-list row, with a tick when chosen. -->
 						<MenuItem
+							role="checkbox"
 							subtitle={item.subtitle}
 							checked={value.includes(item.value)}
 							disabled={item.disabled || isLocked(item)}
@@ -186,7 +219,7 @@
 	{/if}
 
 	{#if tip || counter}
-		<span class="hb-field__tips">
+		<span class="hb-field__tips" id="{uid}-tips">
 			<span>{tip}</span>
 			<span>{counter}</span>
 		</span>

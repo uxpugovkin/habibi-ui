@@ -2,8 +2,10 @@
    TOOLTIP — see Tooltip.svelte for how to use it.
    Figma: habibi-library → page "tooltip"
 
-   Pure CSS: the bubble is always in the page, just hidden. It appears when
-   the mouse is over the wrapped thing, or when it has keyboard focus.
+   The bubble is always in the page, just hidden. It appears when the mouse is
+   over the wrapped thing (or the bubble), or when it has keyboard focus
+   (not after a mouse click).
+   Esc hides it (Tooltip.svelte sets --dismissed).
    ========================================================================== */
 
 /* The wrapper around the thing that has a tooltip. */
@@ -39,10 +41,34 @@
 	transition: opacity 0.1s;
 	pointer-events: none;
 }
+/* Shown on hover, and on KEYBOARD focus only (:focus-visible): a mouse click also focuses
+   the button, and the bubble must not stay behind after the mouse leaves. */
 .hb-tooltip:hover .hb-tooltip__bubble,
-.hb-tooltip:focus-within .hb-tooltip__bubble {
+.hb-tooltip:has(:focus-visible) .hb-tooltip__bubble {
 	visibility: visible;
 	opacity: 1;
+}
+/* Only under the mouse can the bubble catch the pointer (so the mouse can move onto it to
+   read it). A bubble shown for keyboard focus lets clicks through to what is under it. */
+.hb-tooltip:hover .hb-tooltip__bubble {
+	pointer-events: auto;
+}
+/* Esc was pressed: hidden until the mouse or the focus comes back. */
+.hb-tooltip.hb-tooltip--dismissed .hb-tooltip__bubble {
+	visibility: hidden;
+	opacity: 0;
+}
+/* An invisible bridge over the 9px gap, so the bubble stays while the mouse crosses it. */
+.hb-tooltip__bubble::before {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	height: 9px;
+}
+.hb-tooltip--bottom .hb-tooltip__bubble::before {
+	top: auto;
+	bottom: 100%;
 }
 
 .hb-tooltip__title {

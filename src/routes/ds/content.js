@@ -453,6 +453,7 @@ export const content = {
 		sortBy: { en: 'Sort by', ar: 'الترتيب حسب' },
 		pin: { en: 'Pin', ar: 'تثبيت' },
 		unpin: { en: 'Unpin', ar: 'إلغاء التثبيت' },
+		move: { en: 'Move', ar: 'نقل' },
 		save: { en: 'Save', ar: 'حفظ' },
 		cancel: { en: 'Cancel', ar: 'إلغاء' },
 		revert: { en: 'Revert changes', ar: 'التراجع عن التغييرات' },

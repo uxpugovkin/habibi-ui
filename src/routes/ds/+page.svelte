@@ -26,6 +26,8 @@
      so every example starts over with its texts in the new language. -->
 {#key examples.lang}
 	<div class="sections">
+		<!-- The page's name, for screen readers: the section titles below are what you see. -->
+		<h1 class="page-title">Design system</h1>
 		<h2 class="hb-text-h2">Foundations</h2>
 		<Foundations />
 		<h2 class="hb-text-h2">Basics</h2>
@@ -50,7 +52,15 @@
 	h2 {
 		margin: 24px 0 0;
 	}
-	h2:first-child {
+	.page-title + h2 {
 		margin-top: 0;
+	}
+	.page-title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 </style>

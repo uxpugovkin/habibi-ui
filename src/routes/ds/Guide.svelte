@@ -3,9 +3,11 @@
 	For every chapter a dark banner, then its rules; under each rule, its live example.
 
 	Use:
-		<Guide chapters={tableGuidelines} {exampleFor} />
+		<Guide title="Table guidelines" chapters={tableGuidelines} {exampleFor} />
 
 	Props:
+		title        the name of the page, e.g. "Table guidelines". It is the page's <h1>, for
+		             screen readers (the dark banners already show it, so it is not drawn)
 		chapters     the rules: [{ title, about, rules: [{ id, title, text, code }] }]
 		             (they live next to their component, e.g. src/lib/components/table/guidelines.js)
 		exampleFor   rule id → the snippet that shows it, e.g. { 1.2: sorting }.
@@ -20,11 +22,12 @@
 <script>
 	import { examples, directionOf } from './examples.svelte.js';
 
-	let { chapters = [], exampleFor = {} } = $props();
+	let { title = '', chapters = [], exampleFor = {} } = $props();
 </script>
 
 {#key examples.lang}
 	<article class="guide">
+		{#if title}<h1 class="guide__page-title">{title}</h1>{/if}
 		{#each chapters as chapter}
 			<!-- One chapter = one page of the Figma guide: a dark banner, then its rules. -->
 			<section class="chapter">
@@ -77,6 +80,15 @@
 	h3,
 	p {
 		margin: 0;
+	}
+	/* Read by screen readers, not drawn: the banners below already show the page's name. */
+	.guide__page-title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	/* ---------- Chapter: banner + rules, 72px apart ---------- */

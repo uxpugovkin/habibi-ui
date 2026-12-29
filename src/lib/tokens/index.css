@@ -16,6 +16,11 @@
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
+/* The Arabic sister of Plex Sans, for Arabic text (only the Arabic letters: the Latin
+   ones come from Plex Sans above). The browser downloads it only for pages with Arabic. */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 
 @import './colours.css';
 @import './sizes.css';

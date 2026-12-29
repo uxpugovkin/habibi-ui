@@ -55,4 +55,22 @@
 	.site :global(.site-nav) {
 		height: calc(100vh - var(--state-bar-height));
 	}
+	/* Phones: the navigation goes on top of the page, full width, and scrolls by itself,
+	   so the page keeps the whole width and does not scroll sideways. */
+	@media (max-width: 720px) {
+		.site {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.site :global(.site-nav) {
+			position: static;
+			width: auto;
+			height: auto;
+			max-height: 40vh;
+			overflow-y: auto;
+		}
+		.site__page {
+			min-height: 0;
+		}
+	}
 </style>

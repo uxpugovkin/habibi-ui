@@ -70,6 +70,10 @@ src/
    `boring-blue/50` in Figma is `var(--boring-blue-50)` in CSS.
 2. **Components only use tokens.** No colours or font sizes typed by hand inside a component.
 3. **One folder per component, two files.** `Name.svelte` (markup + props) and `name.css` (the look).
+   Components that share a look share its file instead of having their own: the fields
+   (`TextInput`, `Select`, `MultiSelect`, `TagInput`) use `field/field.css`; `Checkbox` and
+   `Radio` use `checkbox/check.css`; `Chip`, `Segmented`, `FilterChip` and `SearchChip` use
+   `chip/chip.css`.
 4. **Every file starts with a comment** that says what it is, where it lives in Figma, and how to use it.
 5. **Components stay dumb.** They show what they are given and report clicks. They do not fetch, sort
    or remember things — the page does that.
@@ -162,7 +166,7 @@ npm run package      # builds dist/
 | colour                                     | `tokens/colours.css` (4 themes)                 |
 | typo                                       | `tokens/typography.css`                         |
 | radius variables, shadow styles            | `tokens/sizes.css`                              |
-| icons                                      | `Icon` (105 icons)                              |
+| icons                                      | `Icon` (107 icons)                              |
 | loader                                     | `Loader`                                        |
 | button                                     | `Button` (also covers icon-button)              |
 | inputs                                     | `TextInput`                                     |

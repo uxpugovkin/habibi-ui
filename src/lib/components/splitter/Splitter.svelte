@@ -30,11 +30,17 @@
 		             downwards when horizontal)
 		horizontal   true = a horizontal line between panels one above the other.  Default false
 		label        what it resizes, for screen readers.  Default "Resize"
+		value, min, max
+		             optional: the size of the panel before the splitter now, and its limits
+		             (e.g. the sidebar width in px). Screen readers then say where the line is
+		             when it moves:
+		               <Splitter value={sidebarWidth} min={200} max={480} ondrag={…} />
 
 	Kept simple on purpose: the splitter does not resize anything itself.
 	It only reports the movement; the page decides what to do with it
 	(for example, limit the width to a minimum and a maximum).
 	Keyboard: arrow left / right (up / down when horizontal) move it by 16px.
+	Only the main mouse button drags it.
 
 	The line follows the mouse POSITION, not the mouse movement: when a panel
 	hits its limit the line stops, and it only moves again once the mouse is
@@ -43,7 +49,15 @@
 <script>
 	import './splitter.css';
 
-	let { ondrag, horizontal = false, label = 'Resize', class: extraClass = '' } = $props();
+	let {
+		ondrag,
+		horizontal = false,
+		label = 'Resize',
+		value = undefined,
+		min = undefined,
+		max = undefined,
+		class: extraClass = ''
+	} = $props();
 
 	let dragging = $state(false);
 	let line; // the splitter element
@@ -67,6 +81,7 @@
 	}
 
 	function start(event) {
+		if (event.button !== 0) return; // right-click (or the middle button) does not drag
 		dragging = true;
 		grab = mouse(event) - middle();
 		// "Capture" keeps the movement coming to us even when the mouse leaves the thin line.
@@ -89,8 +104,12 @@
 
 	function key(event) {
 		const step = flipped() ? -16 : 16;
-		if (event.key === (horizontal ? 'ArrowUp' : 'ArrowLeft')) ondrag?.(-step);
-		if (event.key === (horizontal ? 'ArrowDown' : 'ArrowRight')) ondrag?.(step);
+		let pixels = 0;
+		if (event.key === (horizontal ? 'ArrowUp' : 'ArrowLeft')) pixels = -step;
+		if (event.key === (horizontal ? 'ArrowDown' : 'ArrowRight')) pixels = step;
+		if (!pixels) return;
+		event.preventDefault(); // the arrow moves the line, not the page
+		ondrag?.(pixels);
 	}
 </script>
 
@@ -103,6 +122,9 @@
 	role="separator"
 	aria-orientation={horizontal ? 'horizontal' : 'vertical'}
 	aria-label={label}
+	aria-valuenow={value}
+	aria-valuemin={min}
+	aria-valuemax={max}
 	tabindex="0"
 	bind:this={line}
 	onpointerdown={start}
